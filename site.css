@@ -28,14 +28,12 @@ p { margin: 0; }
 .band--white { background: var(--white); border-block: 1px solid var(--rule); }
 .band--dark { background: var(--neel); color: var(--kagaz); }
 .head { max-width: 760px; margin-bottom: clamp(32px, 5vw, 52px); display: grid; gap: 14px; }
-.kicker { font: 500 13px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
-.band--dark .kicker, .hero .kicker { color: var(--mist); }
 .lead { font-size: clamp(18px, 1.7vw, 21px); color: var(--slate); max-width: 58ch; margin-top: 14px; }
 .band--dark .lead { color: var(--mist-2); }
-.tag { font: 500 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mist); }
+.tag { font-size: 13px; line-height: 1.4; color: var(--mist); }
 .tag--ink { color: var(--slate); }
 .tag--dark { color: var(--mist); margin-top: 18px; }
-.pill { display: inline-block; font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; background: var(--neel-3); color: var(--mist-2); vertical-align: 2px; }
+.pill { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1; padding: 5px 8px; border-radius: 999px; background: var(--neel-3); color: var(--mist-2); vertical-align: 2px; }
 .note { margin-top: 28px; color: var(--slate); max-width: 70ch; }
 
 /* Buttons: turmeric is the action; everything else steps back */
@@ -151,7 +149,7 @@ p { margin: 0; }
   .vals::-webkit-scrollbar { display: none; }
   .vals li { flex: 0 0 84%; scroll-snap-align: start; }
   .vals li:hover { transform: none; }
-  .vgroup__head p::after { content: " Swipe →"; color: var(--neel); font-weight: 600; white-space: nowrap; }
+  .vgroup__head p::after { content: " Swipe for more."; color: var(--neel); font-weight: 600; white-space: nowrap; }
 }
 
 /* Two ways */
@@ -230,7 +228,7 @@ p { margin: 0; }
 /* Price */
 .price { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
 .price__card { background: var(--kagaz); border: 1px solid var(--rule); border-radius: 22px; padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; }
-.price__from { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.price__from { font-size: 15px; color: var(--slate); }
 .price__num { font-size: clamp(64px, 8vw, 88px); font-weight: 600; letter-spacing: -.04em; line-height: .95; }
 .price__num small { display: block; font-size: 18px; letter-spacing: 0; font-weight: 500; color: var(--slate); margin-top: 8px; }
 .ticks { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
@@ -293,13 +291,19 @@ p { margin: 0; }
 @media (max-width: 860px) { .mbar { display: flex; } }
 
 /* Reveal on scroll (only with JS; content is visible without it) */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.js .reveal.is-in { opacity: 1; transform: none; }
-.steps li.reveal:nth-child(2) { transition-delay: .08s; }
-.steps li.reveal:nth-child(3) { transition-delay: .16s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .js .reveal { opacity: 1; transform: none; }
   .catch__box, .flag { opacity: 1; transform: none; }
 }
+
+/* 8 Dec: after the hero buttons, what happens next; the "not built yet" list heading */
+.hero__after { margin-top: 14px; font-size: 15px; color: var(--mist); }
+.notyet__h { font-size: 20px; margin-bottom: 10px; }
+.notyet__h small { font-size: 14px; font-weight: 400; color: var(--slate); letter-spacing: 0; }
+
+/* 8 Dec: FIITJEE Ranchi's logo beside the claim (their own mark, white on the dark hero) */
+.hero__client { display: inline-flex; align-items: center; gap: 10px; }
+.hero__client img { height: 18px; width: auto; }
+.price__client { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--slate); }
+.price__client img { height: 18px; width: auto; flex: none; }

@@ -77,13 +77,6 @@ const CHAYAN = {
     run();
   }
 
-  /* Reveal on scroll */
-  const reveals = $$(".reveal");
-  if (IO && !reduced) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach((el) => io.observe(el));
-  } else reveals.forEach((el) => el.classList.add("is-in"));
-
   /* Hero: the scan passes, the phone is boxed, the flag rises */
   const catchEl = $(".catch");
   if (catchEl) requestAnimationFrame(() => catchEl.classList.add("is-on"));
