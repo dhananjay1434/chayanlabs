@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chayan Sample Report</title>
+<meta name="description" content="A sample Chayan student report, with a made-up student and institute.">
+<meta property="og:image" content="img/og.png">
+<meta name="theme-color" content="#1b1a47">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .report { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; align-items: start; }
+  .score { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .score .big { font-family: var(--display); font-size: 72px; line-height: 1; letter-spacing: -0.03em; font-weight: 600; }
+  .subj { display: flex; flex-direction: column; }
+  .subj div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .shot img{max-width:720px}
+  .qtable-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); font-weight: 500; }
+  td.ok { color: var(--neel); } td.x { color: var(--haldi-ink); font-weight: 600; } td.skip { color: var(--slate); }
+  @media (max-width: 860px) { .report { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<p class="banner">Sample report · made-up student and institute</p>
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Chayan home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="0" width="30" height="30" rx="3" fill="#f2a516"/><rect x="0" y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="0" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/></svg>
+      chayan
+    </a>
+    <nav class="nav" aria-label="Main"><a class="btn btn--haldi" href="index.html#start">Send one test</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero on-dark">
+    <div class="wrap">
+      <p class="eyebrow">What a student sees after release</p>
+      <h1>Weekly Test 14</h1>
+      <p class="lead" style="color:var(--mist-2)">A made-up student at a made-up institute. The rough-work suggestions are the product's own samples: AI suggests, and a teacher confirmed one, changed one and has not yet checked another.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap report">
+      <div class="score">
+        <p class="eyebrow">Your marks</p>
+        <p class="big">235<span style="font-size:28px;color:var(--slate)"> / 300</span></p>
+        <p>78% after negative marking, up from your own best of 65%. Growth is measured against you, never against anyone else.</p>
+        <div class="subj">
+          <div><span>Physics</span><b>21 / 25 right</b></div>
+          <div><span>Chemistry</span><b>21 / 25 right</b></div>
+          <div><span>Mathematics</span><b>18 / 25 right</b></div>
+        </div>
+        <p class="sample-tag">Released by the exam cell · sample</p>
+      </div>
+
+      <div class="dx__list" role="group" aria-label="What your rough work shows">
+        <div class="dx__head"><span class="dcard__meta">Suggested by AI from your rough work</span><span class="sample-tag">Sample</span></div>
+        <div class="dx__item">
+          <span class="dx__q">Q14</span>
+          <span class="dx__class">Calculation slip <span class="badge">Teacher agreed</span></span>
+          <p class="dx__sum">T = m(g + a) was set up correctly; 2 × 9.8 was written as 18.6 instead of 19.6.</p>
+          <p class="dx__next">Next: redo the last two lines and check each multiplication once before choosing.</p>
+        </div>
+        <div class="dx__item">
+          <span class="dx__q">Q22</span>
+          <span class="dx__class">Gap in the concept <span class="badge">Changed by teacher</span></span>
+          <p class="dx__next">AI suggested a procedural flaw; the teacher changed it to a gap in the concept.</p>
+          <p class="dx__sum">The energy equation goes straight from mgh to ½mv²; the work done by friction is never subtracted.</p>
+          <p class="dx__next">Next: list every force that does work on the block before writing the energy equation.</p>
+        </div>
+        <div class="dx__item">
+          <span class="dx__q">Q31</span>
+          <span class="dx__class">Reading the question <span class="badge badge--quiet">Not yet checked by your teacher</span></span>
+          <p class="dx__sum">The question asks for the mass of NaOH in grams; the working stops at 0.01 mol and gives that number.</p>
+          <p class="dx__next">Next: circle the unit the question asks for before you start.</p>
+        </div>
+        <div class="dx__item dx__item--abstain">
+          <span class="dx__q">Q52</span>
+          <span class="dx__class">No cause suggested</span>
+          <p class="dx__sum">No working was found for this question, so no cause is suggested.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--white">
+    <div class="wrap stack">
+      <p class="eyebrow">The same report, in the product</p>
+      <figure class="shot">
+        <img src="img/shots/student-roughwork.webp" width="1200" height="1393" loading="lazy" decoding="async" alt="The student's rough-work view in the product: a chart of the kinds of mistake, then each wrong question with what the working showed and whether a teacher has checked it.">
+        <figcaption><span>What the student sees</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+      <p><a class="btn btn--haldi" href="index.html#start">See this for your own students</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <a class="brand" href="index.html">chayan</a>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About the name</a><a href="privacy.html">Privacy notice</a></nav>
+    <p>© 2026 Chayan Labs · Made in India</p>
+  </div>
+</footer>
+</body>
+</html>

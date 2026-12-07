@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chayan</title>
+<meta name="description" content="Chayan grades OMR and online tests for JEE and NEET coaching institutes. When students photograph their rough work, AI suggests where each wrong answer went off track, and a teacher can change it.">
+<meta property="og:title" content="Chayan: marks tell you what, the rough work shows why">
+<meta property="og:description" content="Grades OMR and online tests. When students add a photo of their rough work, AI suggests where the marks were lost. For JEE and NEET coaching institutes.">
+<meta property="og:image" content="img/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1a47">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600&text=%E0%A4%9A%E0%A4%AF%E0%A4%A8&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="img/hero-phone.webp" media="(max-width: 860px)">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Chayan home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="0" width="30" height="30" rx="3" fill="#f2a516"/><rect x="0" y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="0" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/></svg>
+      chayan
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#assistant">Assistant</a>
+      <a href="#exams">Online tests</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="nav__phone" data-phone hidden></a>
+      <a class="btn btn--outline js-send" href="#start" data-cta="nav">Send one test</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero on-dark" id="top" aria-labelledby="hero-title">
+  <div class="hero__img">
+    <picture>
+      <source media="(max-width: 860px)" srcset="img/hero-phone.webp" width="600" height="750">
+      <img src="img/hero.webp" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap">
+    <div class="hero__copy">
+      <p class="eyebrow">OMR and online test grading · JEE &amp; NEET institutes</p>
+      <h1 id="hero-title">Marks tell you what. <span class="why">The rough work shows why.</span></h1>
+      <p class="hero__sub">Chayan marks your OMR and online tests against a locked answer key. When students photograph their rough work, AI suggests why each answer went wrong, and your teacher has the final say.</p>
+      <div class="hero__card hero__card--inline" data-try>
+        <div class="dcard">
+          <div class="dcard__top"><span class="qchip">Q22 · Physics</span><span class="dcard__meta">Missed a step</span></div>
+          <div class="dcard__answers"><span class="pill">You chose A</span><span class="pill">−1</span></div>
+          <div class="dcard__row dcard__row--why"><span class="dcard__label">Suggested why</span><p class="dcard__text">The energy equation goes straight from mgh to ½mv²; the work done by friction is never subtracted.</p></div>
+          <div class="dcard__act" role="group" aria-label="Try it: you are the teacher">
+            <span class="dcard__try">Try it. You're the teacher:</span>
+            <button type="button" data-act="agree">Agree</button><button type="button" data-act="change">Different cause</button><button type="button" data-act="reject">Reject</button>
+          </div>
+          <div class="dcard__foot"><span class="dcard__state" aria-live="polite">Suggested by AI · not yet checked by a teacher</span><span class="sample-tag">Sample</span></div>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--haldi js-send" href="#start" data-cta="hero" id="hero-cta">Send one test</a>
+        <a class="textlink" href="sample.html">See a sample report</a>
+      </div>
+      <p class="promise js-promise" hidden></p>
+      <p class="hero__offer"><b lang="hi-Latn">Ek blank OMR sheet aur answer key WhatsApp kijiye. Setup hum karenge.</b> Your own sheets, so you don't reprint anything. Not ready yet? <a class="js-send" data-wa="sheet" href="#start" data-cta="hero-sheet">Send just a photo of a blank sheet</a> and we'll tell you if we can read it.</p>
+      <ul class="hero__facts">
+        <li>Keep Classplus and your OMR vendor. Run one test alongside.</li>
+        <li>Nothing reaches a student until you release it.</li>
+        <li>A teacher can overrule any AI suggestion.</li>
+      </ul>
+    </div>
+    <div class="hero__card" data-try>
+      <div class="dcard">
+        <div class="dcard__top"><span class="qchip">Q22 · Physics</span><span class="dcard__meta">Missed a step</span></div>
+        <div class="dcard__answers"><span class="pill">You chose A</span><span class="pill">−1</span></div>
+        <div class="dcard__row dcard__row--why"><span class="dcard__label">Suggested why</span><p class="dcard__text">The energy equation goes straight from mgh to ½mv²; the work done by friction is never subtracted.</p></div>
+        <div class="dcard__row dcard__row--next"><span class="dcard__label">Next</span><p class="dcard__text">List every force that does work on the block before writing the energy equation.</p></div>
+        <div class="dcard__act" role="group" aria-label="Try it: you are the teacher">
+            <span class="dcard__try">Try it. You're the teacher:</span>
+            <button type="button" data-act="agree">Agree</button><button type="button" data-act="change">Different cause</button><button type="button" data-act="reject">Reject</button>
+          </div>
+          <div class="dcard__foot"><span class="dcard__state" aria-live="polite">Suggested by AI · not yet checked by a teacher</span><span class="sample-tag">Sample</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Proof strip -->
+<section class="proof" aria-label="What is built in">
+  <div class="wrap">
+    <ul>
+      <li><b>Your sheets</b>Works on the OMR sheets you print today. No reprinting.</li>
+      <li><b>JEE and NEET</b>JEE Main, JEE Advanced with partial marking, and NEET's 180-question pattern, built in</li>
+      <li><b>Your sign-off</b>No result reaches a student until a named person releases it</li>
+      <li><b>Your students stay yours</b>Never sold, never shared with another institute. Records stored in Mumbai</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Your first test -->
+<section class="band band--tight first" id="first" aria-labelledby="first-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your first test</p>
+      <h2 class="h2" id="first-title">Four steps. Nothing to reprint, nothing to install.</h2>
+    </div>
+    <ol class="first__steps">
+      <li><b>You WhatsApp us</b>a blank OMR sheet and your answer key.</li>
+      <li><b>We set up</b>your sheet layout, on your own sheets.</li>
+      <li><b>Your staff scan</b>the filled stack into one PDF and upload it with your student list.</li>
+      <li><b>You check, then release</b>a few sheets against your staff's hand marking. Nothing reaches a student before that.</li>
+    </ol>
+    <div class="first__get">
+      <p><b>What comes back from one test</b></p>
+      <ul>
+        <li>Every student's marks, against your locked answer key</li>
+        <li>A question-by-question review for each student</li>
+        <li>Which topics to reteach</li>
+        <li>Every mark in Excel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. How it works -->
+<section class="band band--white" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2" id="how-title">Scan the stack. Release when you're ready.</h2>
+    </div>
+    <ol class="steps" role="list">
+      <li class="step">
+        <img class="focus-left" src="img/step-scan.webp" width="900" height="900" loading="lazy" decoding="async" alt="A phone held over a stack of filled OMR sheets on a desk.">
+        <div class="step__body">
+          <p class="step__n"><span class="bubble" aria-hidden="true"></span>Step 1 · Scan</p>
+          <h3>Every test, one record.</h3>
+          <p>Your staff scan the filled stack as one PDF, on your own sheet layout, or students take the test online. Sheets it can't read clearly come back to a person with the reason.</p>
+        </div>
+      </li>
+      <li class="step">
+        <img src="img/step-rough.webp" width="900" height="900" loading="lazy" decoding="async" alt="A student's rough work on squared paper: a disc rolling on an incline, with one term in the last line circled in yellow.">
+        <div class="step__body">
+          <p class="step__n"><span class="bubble" aria-hidden="true"></span>Step 2 · Understand</p>
+          <h3>Then the working behind the wrong answers.</h3>
+          <p>After results are released, students can photograph their rough sheet on their phone. AI suggests where the working went wrong, or says it can't tell.</p>
+        </div>
+      </li>
+      <li class="step step--last on-dark">
+        <img src="img/step-next.webp" width="900" height="900" loading="lazy" decoding="async" alt="A student's hand ticking the first item of a short checklist with a yellow pen.">
+        <div class="step__body">
+          <p class="step__n"><span class="bubble" aria-hidden="true"></span>Step 3 · Next step</p>
+          <h3>Monday: what to reteach, and who to check in with.</h3>
+          <p>Each student sees a step to practise. Teachers see which topic to reteach. You see who needs a call this week.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Rough-work suggestions -->
+<section class="band" id="dx" aria-labelledby="dx-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Rough-work suggestions</p>
+      <h2 class="h2" id="dx-title">Every Sunday, a stack of sheets becomes marks. Nobody learns why.</h2>
+      <p class="lead">A total doesn't tell a student what to fix, so the same mistake costs marks again next Sunday. With Chayan, every wrong answer gets a suggested reason and a step to practise, or a plain "can't tell". Students see each one marked "not yet checked" until a teacher agrees, changes or removes it. <a href="#notyet">What we haven't measured yet</a></p>
+    </div>
+    <div class="dx2">
+      <figure class="shot">
+        <div class="frame" style="--ar: 4 / 5">
+          <img src="img/shots/review-q22-m.webp" width="804" height="792" loading="lazy" decoding="async" alt="The teacher's view of one AI suggestion for Question 22, with buttons Agree, Different cause and Reject.">
+        </div>
+        <figcaption><span>The teacher: agree, different cause, or reject</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame" style="--ar: 4 / 5">
+          <img src="img/shots/student-stack.webp" width="676" height="1104" loading="lazy" decoding="async" alt="The student's view: Question 22 reviewed by a teacher, Question 31 not yet checked by the teacher, and Question 52 where no working was found.">
+        </div>
+        <figcaption><span>The student: checked, not yet checked, and "couldn't find working"</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--haldi js-send" href="#start" data-cta="mid-dx">Send one test</a>
+      <a class="textlink" href="sample.html">See a sample report</a>
+      <span class="cta-row__note">We set up your sheet. You don't reprint anything.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Where AI helps -->
+<section class="band band--white band--tight" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where we use AI</p>
+      <h2 class="h2" id="ai-title">Where AI helps, and where fixed rules decide.</h2>
+    </div>
+    <div class="aimap">
+      <div class="aimap__col">
+        <p class="aimap__head"><span class="aitag">AI</span>AI suggests, a person decides</p>
+        <ul class="aimap__list">
+          <li>Rough-work suggestions</li>
+          <li>Staff and paper assistant requests</li>
+          <li>Finding questions by idea, not exact words <span class="status status--live">Pro</span></li>
+          <li>Notes and difficulty labels in the shared bank</li>
+        </ul>
+      </div>
+      <div class="aimap__col aimap__col--rules">
+        <p class="aimap__head"><span class="aitag aitag--rules">Rules</span>Fixed rules, same answer every time</p>
+        <ul class="aimap__list">
+          <li>OMR marking against your locked key</li>
+          <li>Releasing results, by one named person</li>
+          <li>Questions that match your chapter and marks plan</li>
+          <li>Students to check in with, each with its reason</li>
+          <li>Online-test cheating flags, for a person to review</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. The assistant -->
+<section class="band band--dark on-dark" id="assistant" aria-labelledby="assistant-title">
+  <div class="wrap">
+    <div class="tell">
+      <div class="stack">
+        <p class="eyebrow">The assistant</p>
+        <h2 class="h2" id="assistant-title">Say it in Hinglish. Chayan does the job.</h2>
+        <p class="lead">Or tells you plainly when it can't. Type or speak in Hindi, English or Hinglish, from any page. It shows what it understood before anything important changes.</p>
+        <ul class="jobs">
+          <li><b>"11-A ka attendance link bhej do"</b><span>Sends today's link to a stand-in teacher</span></li>
+          <li><b>"Aaj kaun absent hai?"</b><span>Who is absent, and who has missed several days</span></li>
+          <li><b>"12-B ka result dikhao"</b><span>A batch's latest results, or one student's overview</span></li>
+          <li><b>"Kal 4 baje physics ka online test"</b><span>Schedules an online test</span></li>
+          <li><b>"11-B ke liye rotation ka test banao"</b><span>Builds a paper from your question bank</span></li>
+        </ul>
+        <p class="note">Simple typed jobs happen at once, with Undo for 10 minutes. Anything else waits for your Yes. Staff and login changes need a press-and-hold and a fresh sign-in.</p>
+      </div>
+      <figure class="shot">
+        <div class="frame" style="--ar: 4 / 5">
+          <img src="img/shots/assistant.webp" width="820" height="888" loading="lazy" decoding="async" alt="The assistant: 'Make a 12-question Physics paper for 11-B Foundation', what it will do, and buttons 'Yes, do it' and 'Cancel'.">
+        </div>
+        <figcaption><span>"11-B ke liye rotation ka test banao"</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+    </div>
+    <div class="tell tell--paper">
+      <figure class="shot">
+        <div class="frame" style="--ar: 4 / 5">
+          <img src="img/shots/paper-ask.webp" width="776" height="890" loading="lazy" decoding="async" alt="The paper assistant's request box: 'rotation pe zyada focus karo aur thoda aasan karo' and the reply 'More from System of Particles and Rotational Motion. Made it easier. 3 questions changed.'">
+        </div>
+        <figcaption><span>The paper assistant</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+      <div class="stack">
+        <h3 class="h3">Ask for a paper the way you'd tell a colleague.</h3>
+        <p class="lead">"Rotation pe zyada, thoda aasan." It shows exactly what it changed and asks when it isn't sure. It picks questions that fit your chapter and marks plan, every change can be undone, and nothing is built until you press Build.</p>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn--haldi js-send" href="#start" data-cta="mid-assistant">Send one test</a>
+      <span class="cta-row__note">Staff assistant on Growth and Pro.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Online tests -->
+<section class="band" id="exams" aria-labelledby="exams-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Online tests</p>
+      <h2 class="h2" id="exams-title">NTA-style online tests, built to resist cheating apps.</h2>
+      <p class="lead">Our Android and Windows exam apps are built to resist screen-reading and overlay cheating tools, and anything suspicious is flagged for your staff. If the internet drops, answers stay saved on the device, and the test submits itself when time is up.</p>
+      <ul class="platforms" aria-label="Where students take online tests">
+        <li>Browser <span class="status status--live">Live</span></li>
+        <li>Android app <span class="status status--preview">In preview</span></li>
+        <li>Windows app <span class="status status--preview">In preview</span></li>
+      </ul>
+    </div>
+    <div class="exams2">
+      <figure class="shot shot--cbt">
+        <div class="frame" style="--ar: 2 / 1">
+          <img src="img/shots/cbt.webp" width="1800" height="875" loading="lazy" decoding="async" alt="The online test screen: candidate details, timer, subject tabs, a question with four options, the question palette and Save &amp; Next.">
+        </div>
+        <figcaption><span>The NTA-style test screen</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+      </figure>
+      <div class="exams2__side">
+        <ul class="ticks">
+      <li>Live invigilation: extend time, move a student to another computer, pause a centre.</li>
+      <li>A cheating flag never changes a score. A person reviews every one.</li>
+      <li>The exam apps are in preview. <a href="#faq-install">How students install them</a></li>
+    </ul>
+        <p class="exams2__note">The recording shows the exam screen in a preview build. The app students install blocks screen recording, so it records as a black screen.</p>
+        <div class="cta-row">
+      <a class="btn btn--haldi js-send" href="#start" data-cta="mid-exams">Send one test</a>
+      <span class="cta-row__note">Online tests on Growth and Pro.</span>
+    </div>
+      </div>
+      <figure class="shot shot--video">
+        <div class="frame" style="--ar: 4 / 5">
+          <video data-inview muted loop playsinline preload="none" poster="img/recording-poster.webp" width="540" height="1200" aria-label="A real phone screen recording: the exam screen, then the exam app as students install it, which records as black.">
+          <source src="img/recording.webm" type="video/webm">
+          <source src="img/recording.mp4" type="video/mp4">
+        </video>
+        </div>
+        <figcaption><span>Recorded on a real phone</span><span class="shot__tag">Real phone · preview build, then the installed app</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 9. For each person -->
+<section class="band band--white" id="people" aria-labelledby="people-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For everyone at your institute</p>
+      <h2 class="h2" id="people-title">One test. Owner, student and parent each get what they need.</h2>
+    </div>
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Who it is for">
+        <button role="tab" id="tab-owner" aria-controls="owner" aria-selected="true">Owner</button>
+        <button role="tab" id="tab-student" aria-controls="student" aria-selected="false" tabindex="-1">Student</button>
+        <button role="tab" id="tab-parents" aria-controls="parents" aria-selected="false" tabindex="-1">Parent</button>
+      </div>
+
+      <section class="panel" id="owner" role="tabpanel" aria-labelledby="tab-owner">
+        <div class="stack">
+          <h3>Every morning: what needs you, most urgent first.</h3>
+          <p class="lead">Tests to approve, sheets to check and suggestions to review, in one list. Plus a weekly list of students to check in with, each with the plain reason, and every student's marks in Excel.</p>
+        </div>
+        <figure class="shot">
+        <div class="frame" style="--ar: 4 / 3">
+          <img src="img/shots/today.webp" width="1300" height="972" loading="lazy" decoding="async" alt="The Today page: 6 weekly tests to approve, 2 typed answer sheets to check, and 5 rough-work checks waiting.">
+        </div>
+        <figcaption><span>Today</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="panel" id="student" role="tabpanel" aria-labelledby="tab-student" hidden>
+        <div class="stack">
+          <h3>Not a rank. A road.</h3>
+          <p class="lead">Each student sees their marks, a question-by-question review and a mistake notebook grouped by kind of mistake. Growth is measured against their own best. Chayan never shows a student their rank or anyone else's marks.</p>
+        </div>
+        <figure class="shot">
+        <div class="frame" style="--ar: 4 / 3">
+          <img src="img/shots/notebook.webp" width="1400" height="924" loading="lazy" decoding="async" alt="The student's mistake notebook: what keeps coming up, then calculation slips with the question, the student's answer and the correct answer.">
+        </div>
+        <figcaption><span>The mistake notebook</span><span class="shot__tag">Real screen · sample data</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="panel" id="parents" role="tabpanel" aria-labelledby="tab-parents" hidden>
+        <div class="stack">
+          <h3>Absence alerts and a monthly report, without an app.</h3>
+          <p class="lead">By WhatsApp, SMS or email, for parents who have agreed to receive them, from your institute's own WhatsApp sender. An absence alert waits 30 minutes, so a teacher's correction can cancel it.</p>
+        </div>
+        <div class="frame" style="--ar: 4 / 3">
+          <div class="wa" aria-label="Sample WhatsApp messages to a parent">
+          <p class="wa__head"><i aria-hidden="true"></i>Sunrise Classes</p>
+          <p class="wa__msg">Aarav was marked absent today (4 Oct) at Sunrise Classes. Call us if this is a mistake. <a href="#parents" tabindex="-1">sunrise.example/p/…</a><small>9:41 am</small></p>
+          <p class="wa__msg">Sunrise Classes: this month's report for Aarav is ready: <a href="#parents" tabindex="-1">sunrise.example/r/…</a><small>1 Nov</small></p>
+          <span class="sample-tag">Sample · made-up institute and student</span>
+        </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- 9b. Voices: empty and hidden until real institutes agree to be quoted -->
+<section class="band band--tight" id="voices" aria-labelledby="voices-title" hidden>
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">From institutes running Chayan</p><h2 class="h2" id="voices-title">In their words.</h2></div>
+    <div class="voices" data-voices></div>
+  </div>
+</section>
+
+<!-- 10. Pricing -->
+<section class="band" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h2" id="pricing-title">Three plans, sized by student count.</h2>
+      <p class="lead">Start with one test. Pick a plan after you've seen your own results.</p>
+    </div>
+    <div class="sizer" data-sizer>
+      <label for="sz-n">How many students take your tests?</label>
+      <div class="sizer__row">
+        <input id="sz-n" type="number" inputmode="numeric" min="1" max="100000" step="10" placeholder="e.g. 800">
+        <div class="sizer__chips" role="group" aria-label="Common sizes">
+          <button type="button" data-n="250">250</button><button type="button" data-n="800">800</button><button type="button" data-n="2000">2,000</button><button type="button" data-n="6000">6,000</button>
+        </div>
+      </div>
+      <p class="sizer__fit" id="sz-fit" aria-live="polite"></p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-plan="starter" data-max="300">
+        <h3>Starter</h3>
+        <p class="fit-tag" hidden>Fits your institute</p>
+        <p class="price" data-price="starter">Up to 300 students<small>10 staff</small></p>
+        <ul>
+          <li>OMR grading on your sheet layout</li>
+          <li>Results held for your release</li>
+          <li>Question-by-question review and growth for each student</li>
+          <li>Mistake notebook and printable reports</li>
+          <li class="no">Rough-work suggestions and online tests: Growth and above</li>
+        </ul>
+        <a class="btn btn--outline js-send" href="#start" data-cta="plan-starter">Send one test</a>
+      </div>
+      <div class="plan plan--mid" data-plan="growth" data-max="1500">
+        <h3>Growth</h3>
+        <p class="fit-tag" hidden>Fits your institute</p>
+        <p class="price" data-price="growth">Up to 1,500 students<small>50 staff</small></p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Rough-work suggestions, with teacher review</li>
+          <li>Online tests: up to 10,000 attempts a month</li>
+          <li>Weekly personal test and teacher-assigned practice</li>
+          <li>Build papers from the shared JEE bank</li>
+          <li>Staff assistant in Hindi, English and Hinglish</li>
+          <li class="preview">Payroll</li>
+        </ul>
+        <a class="btn btn--haldi js-send" href="#start" data-cta="plan-growth">Send one test</a>
+      </div>
+      <div class="plan" data-plan="pro" data-max="10000">
+        <h3>Pro</h3>
+        <p class="fit-tag" hidden>Fits your institute</p>
+        <p class="price" data-price="pro">Up to 10,000 students<small>300 staff</small></p>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Online tests: up to 100,000 attempts a month</li>
+          <li>Find questions by idea, not exact words</li>
+          <li class="preview">Study planner</li>
+        </ul>
+        <a class="btn btn--outline js-send" href="#start" data-cta="plan-pro">Send one test</a>
+      </div>
+    </div>
+    <p class="plans-note">Priced by student count. We send the exact monthly price on WhatsApp. Invoiced monthly; pay by UPI or bank transfer. Leave anytime and export your results to Excel.</p>
+  </div>
+</section>
+
+<!-- 11. Honest by design -->
+<section class="band band--dark on-dark" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Trust</p>
+      <h2 class="h2" id="trust-title">Honest by design.</h2>
+    </div>
+    <div class="honest">
+      <div class="principles">
+        <div><h3>The machine marks. People release and correct.</h3><p>Every result waits until one named person at your institute releases it. A teacher can ask for a release, never do it.</p></div>
+        <div><h3>The answer key is locked before grading.</h3><p>A correction makes a new version of the key, re-marks everyone affected and records why.</p></div>
+        <div><h3>Checked on your sheets first.</h3><p>A bubble or roll number it can't read clearly goes to your staff with the reason. Before your first test, we check its reading with you against sheets your staff marked by hand.</p></div>
+        <div><h3>No student sees a rank.</h3><p>Chayan never shows a student their position or anyone else's marks. You still get every student's marks in Excel.</p></div>
+        <div><h3>Flags never change a score.</h3><p>Cheating checks raise a flag for a person to review. Nothing is punished automatically.</p></div>
+        <div><h3>Features aren't promised before they exist.</h3><p>Anything still in preview or in development is labelled so, here and inside the product.</p></div>
+      </div>
+      <div class="honest__side">
+        <div class="notyet2" id="notyet">
+          <p class="eyebrow">What Chayan doesn't do yet · updated 4 Oct 2026</p>
+          <ul data-more="3">
+            <li>Rough-work suggestions need each student to photograph their rough sheet after results are released. They aren't read from the OMR sheet.</li>
+            <li>We haven't yet measured how often the AI's rough-work suggestions are right on real institutes' sheets. We measure it with you, by counting how often your teachers agree.</li>
+            <li>The shared question bank and rough-work suggestions cover JEE Physics, Chemistry and Maths. For NEET Biology, bring your own questions; NEET marking and OMR work now.</li>
+            <li>Student and parent screens are in English. The assistants take requests in Hindi, English or Hinglish; we haven't yet measured how well they handle spoken requests.</li>
+            <li>Question import reads typed PDFs. Scanned pages and photos of questions aren't supported yet.</li>
+            <li>Face attendance is in development and isn't part of any plan yet.</li>
+            <li>Practice is assigned by teachers. Automatic practice suggestions aren't switched on yet.</li>
+            <li>There is no Mac exam app yet, and fees and payments stay in your current system.</li>
+          </ul>
+        </div>
+        <details class="data2" open>
+          <summary>How we handle your students' data</summary>
+          <ul>
+            <li>Records are stored in Mumbai, and each institute's data is kept separate from every other's.</li>
+            <li>We process students' data only on your instructions, under a signed agreement that names every company involved, including AI services.</li>
+            <li>An audit trail records results, corrections, attendance, consent and staff access.</li>
+            <li>Exam camera checks (Android app, in preview) are optional and need consent. Photos go to your institute's private storage, are kept 30 days unless you choose otherwise, and every view is logged.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Also in the box -->
+<section class="band band--white" aria-labelledby="box-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Also in the box</p>
+      <h2 class="h2" id="box-title">Attendance, papers and parent pages, in one login.</h2>
+    </div>
+    <div class="tiles tiles--3">
+      <div class="tile"><h3>Paper builder <span class="status status--live">Live</span></h3><p>Build a paper from your own questions or the shared JEE bank and print it with typeset maths and a teacher's copy. Typed PDFs of your questions become drafts your staff approve.</p></div>
+      <div class="tile"><h3>Attendance <span class="status status--live">Live</span></h3><p>A teacher's register, a one-day link for a stand-in teacher, or a spreadsheet import.</p></div>
+      <div class="tile"><h3>Parent page <span class="status status--live">Live</span></h3><p>Results, attendance, upcoming tests and the monthly report, on one page with no login.</p></div>
+      <div class="tile"><h3>Staff roles <span class="status status--live">Live</span></h3><p>Subject teacher, class teacher, exam cell and more. A teacher sees only their own batches.</p></div>
+      <div class="tile"><h3>Payroll <span class="status status--preview">In preview</span></h3><p>Pay worked out from lectures and attendance, where every line explains itself.</p></div>
+      <div class="tile"><h3>Face attendance <span class="status status--preview">In development</span></h3><p>A phone at the gate that marks attendance. Not part of any plan yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. FAQ -->
+<section class="band" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="stack">
+      <p class="eyebrow">Questions owners ask</p>
+      <h2 class="h2" id="faq-title">Before you send a test.</h2>
+    </div>
+    <div>
+      <details>
+        <summary>Do we have to leave Classplus or our OMR vendor?</summary>
+        <div class="answer"><p>No. Keep your app for classes and fees. Start by running one test through Chayan alongside what you use today.</p></div>
+      </details>
+      <details>
+        <summary>Can I still publish my merit list?</summary>
+        <div class="answer"><p>Yes. Export any released result to Excel (roll number, name, total, percentage) and sort it. The list is yours for your notice board. Chayan never shows a student their position, so parents hear it from you, not from an app.</p></div>
+      </details>
+      <details>
+        <summary>Will our student list ever reach another institute?</summary>
+        <div class="answer"><p>No. Each institute's data is kept separate from every other's, and we never sell or share your students' details or parents' numbers. Parent messages go out only from your own institute's sender. Your data processing agreement puts this in writing.</p></div>
+      </details>
+      <details>
+        <summary>Will it read our existing OMR sheets?</summary>
+        <div class="answer"><p>Send us a blank sheet and your answer key. We set up your sheet layout, so you don't reprint anything. If your sheet has no roll-number grid, your staff match each sheet to a student once.</p></div>
+      </details>
+      <details>
+        <summary>How accurate is it, and what if it isn't sure?</summary>
+        <div class="answer"><p>Anything it can't read clearly goes to your staff with the reason, and before your first test we check its reading with you against sheets your staff marked by hand. For rough-work suggestions, see <a href="#notyet">what we haven't measured yet</a>.</p></div>
+      </details>
+      <details>
+        <summary>What if our answer key had a mistake?</summary>
+        <div class="answer"><p>Correct it in Chayan. It makes a new version of the key, re-marks every student affected and records why, so you can show any student or parent exactly what changed.</p></div>
+      </details>
+      <details>
+        <summary>Do my staff need training?</summary>
+        <div class="answer"><p>If your staff use WhatsApp and a browser, they can run a test. We set up your sheet, and we go through your first test with your exam-cell person on a call.</p></div>
+      </details>
+      <details>
+        <summary>Where is AI used, and who sees our students' data?</summary>
+        <div class="answer"><p>AI is used only where <a href="#ai">this list</a> says. Records are stored in Mumbai, your staff see only what their role allows, and every company that processes your data, AI services included, is named in your data processing agreement.</p></div>
+      </details>
+      <details>
+        <summary>Does it work in Hindi?</summary>
+        <div class="answer"><p>The staff assistant and the paper assistant take requests in Hindi, English or Hinglish, spoken or typed. Student and parent screens are in English for now.</p></div>
+      </details>
+      <details>
+        <summary>Does it work for NEET?</summary>
+        <div class="answer"><p>NEET marking, the 180-question pattern and OMR work now. The shared question bank and rough-work suggestions cover Physics, Chemistry and Maths today, so for Biology you bring your own questions.</p></div>
+      </details>
+      <details id="faq-install">
+        <summary>How do students install the exam app?</summary>
+        <div class="answer"><p>From your institute's apps page, which has a step-by-step guide for your lab staff. On Android, the phone asks once to allow installs from the browser. Our signed Windows installer is on its way; until it ships, we go through the first Windows install with your staff.</p></div>
+      </details>
+      <details>
+        <summary>How do parent messages work?</summary>
+        <div class="answer"><p>They go out from your institute's own WhatsApp sender, which we help you set up, and only to parents who agreed to receive them. SMS needs DLT-registered templates; email works straight away.</p></div>
+      </details>
+      <details>
+        <summary>What if we stop using Chayan?</summary>
+        <div class="answer"><p>Export every released result to Excel at any time, on any plan. There's no long contract: plans are monthly. If you leave, we delete your institute's data when you ask, as your agreement sets out.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Send one test -->
+<section class="band start" id="start" aria-labelledby="start-title">
+  <div class="wrap start__grid">
+    <div class="stack">
+      <h2 id="start-title">Run your next test through Chayan.</h2>
+      <h3 class="start__h3">What comes back from one test</h3>
+      <ul class="getback">
+        <li>Every student's marks, checked against your locked key</li>
+        <li>A question-by-question review for each student</li>
+        <li>Which topics to reteach</li>
+        <li>Every mark in Excel</li>
+      </ul>
+      <p class="start__human">A person from Chayan replies, not a bot. <span lang="hi-Latn">Baat Hindi ya English mein, jaise aapko aasaan ho.</span></p>
+      <div class="person" data-founder hidden></div>
+    </div>
+    <form class="form on-dark" id="start-form" name="send-one-test" data-netlify="true" novalidate>
+      <input type="hidden" name="form-name" value="send-one-test">
+      <p class="form__title">Send one test</p>
+      <p class="form__sub">Leave your number. A person from Chayan replies.</p>
+      <a class="btn btn--haldi js-send js-wa-only" href="#start-form" data-cta="final" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+        Send one test on WhatsApp</a>
+      <p class="form__or js-wa-only" hidden>or leave your number</p>
+      <label for="f-phone">Your WhatsApp number
+        <span class="tel"><span class="tel__cc" aria-hidden="true">+91</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required></span>
+      </label>
+      <label for="f-inst"><span>Institute, city <span style="font-weight:400;color:var(--mist)">(optional)</span></span>
+        <input id="f-inst" name="institute" type="text" autocomplete="organization">
+      </label>
+      <p class="promise promise--form js-promise" hidden></p>
+      <fieldset class="choice">
+        <legend>How should we start?</legend>
+        <label><input type="radio" name="start_with" value="whatsapp" checked> Message me on WhatsApp</label>
+        <label><input type="radio" name="start_with" value="call"> Call me, 20 minutes</label>
+      </fieldset>
+      <button class="btn btn--haldi" type="submit">Send one test</button>
+      <p class="form__status" id="f-status" role="status" aria-live="polite"></p>
+      <small>By sending, you agree that Chayan may contact you on WhatsApp and by phone about your test. <a href="privacy.html">Privacy notice</a></small>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Chayan home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="0" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="0" width="30" height="30" rx="3" fill="#f2a516"/><rect x="0" y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="0" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/></svg>
+      chayan
+    </a>
+    <nav aria-label="Footer">
+      <a href="sample.html">Sample report</a>
+      <a href="#ai">Where we use AI</a>
+      <a href="about.html">About us</a>
+      <a href="about.html#labs">Research and careers</a>
+      <a href="privacy.html">Privacy notice</a>
+    </nav>
+    <p>© 2026 Chayan Labs · <span class="deva" lang="hi">चयन</span> · Made in India · Records stored in India</p>
+    <p class="legal" data-company hidden></p>
+  </div>
+</footer>
+
+<div class="mbar on-dark is-hidden" id="mbar">
+  <a class="btn btn--ghost mbar__call" data-phone-bar hidden>Call</a>
+  <a class="btn btn--haldi js-send" href="#start" data-cta="mbar">Send one test</a>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
