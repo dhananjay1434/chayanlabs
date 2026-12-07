@@ -62,6 +62,21 @@ const CHAYAN = {
     el.hidden = false;
   }
 
+  /* What copying costs: the visitor's own numbers, at ₹9 per student */
+  const calc = $("[data-calc]");
+  if (calc) {
+    const rs = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const val = (k) => Math.max(0, Number($(`[data-k="${k}"]`, calc).value) || 0);
+    const run = () => {
+      const share = val("share");
+      $('[data-o="share"]', calc).textContent = share + "%";
+      $('[data-o="risk"]', calc).textContent = rs(val("awards") * val("waiver") * share / 100);
+      $('[data-o="cost"]', calc).textContent = rs(val("students") * 9);
+    };
+    calc.addEventListener("input", run);
+    run();
+  }
+
   /* Reveal on scroll */
   const reveals = $$(".reveal");
   if (IO && !reduced) {
