@@ -132,6 +132,18 @@ const CHAYAN = {
     const bar = $(".tour__progress span", tour);
     let cur = 0, inView = false, manual = false;
     const vid = (i) => $("video", panels[i]);
+    // Phones get a zoomed crop of the part that matters (same clip, readable text)
+    if (matchMedia("(max-width: 700px)").matches) {
+      panels.forEach((p) => {
+        const v = $("video", p);
+        if (!v.dataset.m) return;
+        const [w, h] = v.dataset.m.split("x");
+        v.poster = v.poster.replace(/\.webp$/, "-m.webp");
+        $$("source", v).forEach((s) => (s.src = s.getAttribute("src").replace(/\.(webm|mp4)$/, "-m.$1")));
+        v.width = w; v.height = h;
+        v.classList.add("is-m");
+      });
+    }
     const play = () => {
       if (reduced || !inView) return;
       const v = vid(cur);

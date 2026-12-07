@@ -213,6 +213,11 @@ p { margin: 0; }
 .tour__step { animation: fade .4s var(--ease); }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 900px) { .tour__stage { grid-template-columns: 1fr; } .tour__words b { font-size: 22px; } }
+@media (max-width: 700px) {
+  .tour__panel { aspect-ratio: 6 / 5; }
+  .tour__panel video.is-m { object-fit: cover; object-position: top center; }
+  .tour__words { min-height: 9.5em; }
+}
 
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 28px); counter-reset: s; }
