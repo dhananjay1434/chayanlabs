@@ -3,11 +3,11 @@
 /* ---- Fill these in before launch (see README.md). Never fill them with placeholders. ------- */
 const CHAYAN = {
   // Digits only, with country code, e.g. "919876543210". Empty = every button goes to the form.
-  whatsapp: "",
+  whatsapp: "919123252856",
   // "" = form not connected (it says so honestly) · or a URL that accepts a JSON POST.
   formEndpoint: "",
   // A number people can call, digits with country code. Shown in the header and the phone bar.
-  phone: "",
+  phone: "919123252856",
   // How fast a person replies, e.g. "2 hours, 9 am to 9 pm, Monday to Saturday". Only promise what you staff.
   replyWithin: "",
   // Owner decision, 7 Dec 2026: the first test is free.
@@ -37,6 +37,9 @@ const CHAYAN = {
     $$(".js-wa-only").forEach((el) => (el.hidden = false));
     const fh = $("[data-form-h]");
     if (fh) fh.textContent = "Or leave your number and we'll message you.";
+    /* No form behind it yet: show only the WhatsApp button, never a form that sends nothing */
+    const sf = $("#start-form");
+    if (sf && !CHAYAN.formEndpoint) sf.hidden = true;
   }
 
   /* Trust details appear only once they are real */
