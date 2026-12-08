@@ -1,0 +1,7 @@
+# chayanlabs.com: every search engine and AI assistant may read every public page.
+# (Blocking AI crawlers would keep Chayan out of ChatGPT, Claude, Perplexity and Gemini answers.)
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://chayanlabs.com/sitemap.xml

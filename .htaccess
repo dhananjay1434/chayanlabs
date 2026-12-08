@@ -1,0 +1,8 @@
+# One address for search engines: www.chayanlabs.com and chayanlabs.in answer with a permanent move to
+# https://chayanlabs.com (same path), so Google ranks one site instead of splitting it across three copies.
+# HTTP->HTTPS is already done by Hostinger, so it is not repeated here (repeating it can loop behind their CDN).
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.chayanlabs\.com|chayanlabs\.in|www\.chayanlabs\.in)$ [NC]
+RewriteRule ^ https://chayanlabs.com%{REQUEST_URI} [R=301,L]
+
+ErrorDocument 404 /404.html
