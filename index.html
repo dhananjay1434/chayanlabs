@@ -1,59 +1,539 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Site Offline</title>
-  <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chayan: scholarship and weekly tests that show who copied</title>
+<meta name="description" content="Online scholarship and weekly tests for JEE and NEET coaching institutes. Chayan catches a second phone in the camera and two students answering together, with a photo as proof, then marks the test and tells you what to reteach. From ₹9 per student per test, first test free.">
+<link rel="canonical" href="https://chayanlabs.com/">
+<meta property="og:url" content="https://chayanlabs.com/">
+<meta property="og:site_name" content="Chayan">
+<meta property="og:title" content="Is your scholarship topper real? Chayan">
+<meta property="og:description" content="Online tests that show who copied, with a photo as proof. Marks, reports and a reteach list the moment the test ends. From ₹9 per student per test, first test free.">
+<meta property="og:image" content="https://chayanlabs.com/img/og.png?v=2026120802">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Is your scholarship topper real? A camera photo with a second phone boxed in red, and the flag: phone seen in camera.">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1a47">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="preload" as="image" href="img/hero-exam.webp">
+<link rel="stylesheet" href="site.css?v=2026120805">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://chayanlabs.com/#org",
+   "name": "Chayan Labs",
+   "alternateName": "Chayan",
+   "url": "https://chayanlabs.com/",
+   "logo": "https://chayanlabs.com/apple-touch-icon.png",
+   "description": "Chayan Labs makes Chayan, online scholarship and weekly test software for JEE and NEET coaching institutes in India.",
+   "areaServed": "IN"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://chayanlabs.com/#site",
+   "url": "https://chayanlabs.com/",
+   "name": "Chayan",
+   "publisher": {
+    "@id": "https://chayanlabs.com/#org"
+   },
+   "inLanguage": "en-IN"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://chayanlabs.com/#app",
+   "name": "Chayan",
+   "applicationCategory": "EducationalApplication",
+   "applicationSubCategory": "Online exam and proctoring software",
+   "operatingSystem": "Android, Windows, web browser",
+   "url": "https://chayanlabs.com/",
+   "publisher": {
+    "@id": "https://chayanlabs.com/#org"
+   },
+   "description": "Online scholarship and weekly tests for JEE and NEET coaching institutes. Catches a second phone in the camera and two students answering together, with a photo as proof; marks the test at once and lists what to reteach. OMR on the institute's own sheets too.",
+   "featureList": [
+    "Second-phone detection in the exam app camera, with the photo saved beside the exam screen",
+    "Flags pairs of students answering the same way within seconds",
+    "App lock on Android and Windows",
+    "Student name and roll number watermarked on every question",
+    "PDF to questions with maths and diagrams",
+    "35,000+ JEE question bank with difficulty",
+    "OMR on the institute's own sheets",
+    "Results, class analysis and reteach list the moment the test ends"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "9",
+    "priceCurrency": "INR",
+    "description": "From ₹9 per student per test. First test free. No yearly contract.",
+    "url": "https://chayanlabs.com/#price"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://chayanlabs.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can we run a scholarship test for students who haven't joined yet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Send the list of students who registered, in any Excel or file. Chayan reads the columns and adds them to the test, and each student gets their own sign-in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do we decide scholarships from the result?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Review the copying flags first, then export the ranked result to Excel and apply your own slabs. The flags show you which top ranks to look at before you announce."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we have to leave Classplus or our OMR vendor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Keep what you use for classes and fees. Start by running one test on Chayan beside what you use today."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the camera check work, and is it fair to students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The exam app takes camera photos during the test and looks for another phone. Students agree to it first. A flag only marks a moment for a teacher to look at, with the photo beside the exam screen; it never changes a mark. Photos are kept 30 days unless you choose otherwise."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if a student's internet drops?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each answer is saved as it is marked. If answers aren't getting through, the screen tells the student plainly and keeps trying, and you see it in the live console."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can students just switch apps to search the answer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With the app lock on, the Android app pins the test to the screen and the Windows app runs full screen. Leaving it hides the questions and shows up in your live console."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it read our OMR sheets too?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Send a blank sheet and your answer key; we set up your layout, so you reprint nothing. Online and paper results join the same list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I still publish a merit list?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Export any released result to Excel and sort it for your notice board. Chayan itself never shows a student their position."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do my staff need training?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If they use WhatsApp and a browser, they can run a test. We go through your first test with your exam-cell person on a call."
+     }
     }
-    main {
-      max-width: 440px;
-      width: 100%;
-      padding: 36px 32px;
-      border-radius: 14px;
-      background: #1e293b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
-    }
-    .dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #94a3b8;
-      margin-bottom: 16px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    p {
-      margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-    }
-  </style>
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
-  <main>
-    <span class="dot" aria-hidden="true"></span>
-    <h1>This site is currently offline</h1>
-    <p>This website is temporarily unavailable. Please check back later.</p>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="Chayan home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" width="30" height="30" rx="3" fill="#f2a516"/><rect y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="35" width="30" height="30" rx="3" fill="#f5f3ee"/><rect y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="35" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/><rect x="70" y="70" width="30" height="30" rx="3" fill="#f5f3ee"/></svg>
+      chayan
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#caught">How copying is caught</a>
+      <a href="#saves">What it saves</a>
+      <a href="#tour">See it work</a>
+      <a href="#price">Price</a>
+      <a href="#faq">Questions</a>
+      <a class="top__phone" data-phone hidden></a>
+      <a class="btn btn--sm btn--ghost js-send" href="#start">Run a free test</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero: the pain, the proof, one action -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="hero__kicker">Online scholarship test software for JEE and NEET coaching</p>
+      <h1 id="hero-h">Is your scholarship topper real?</h1>
+      <p class="hero__lead">A second phone under the desk, or a friend on a call, and a copier walks off with your fee waiver. Chayan catches both in your online scholarship test, with a photo as proof. Built for JEE and NEET coaching, and it runs your weekly tests too.</p>
+      <div class="hero__cta" id="hero-cta">
+        <a class="btn btn--haldi js-send" href="#start">Run your first test free</a>
+        <a class="btn btn--line" href="#tour">See it work</a>
+      </div>
+      <p class="hero__after">We set up your first test with you on WhatsApp. No card, no contract.</p>
+      <ul class="hero__facts" aria-label="Why institutes trust Chayan">
+        <li class="hero__client"><img src="img/fiitjee-white.svg" width="100" height="24" alt="FIITJEE"> <span><b>Ranchi</b> runs its online tests on Chayan</span></li>
+        <li>From <b>₹9</b> per student per test</li>
+      </ul>
+    </div>
+
+    <figure class="catch" aria-label="A real catch, with sample data: the exam screen, and the camera photo with another phone in it">
+      <div class="catch__phone">
+        <img src="img/hero-exam.webp" width="474" height="1024" alt="The student's exam screen: Question 3, with their name as a watermark" fetchpriority="high">
+      </div>
+      <div class="catch__cam">
+        <img src="img/hero-camera.webp" width="480" height="640" alt="The exam app's camera photo at that second, with another phone boxed in red. Face blurred on this page." loading="eager">
+        <span class="catch__box" aria-hidden="true"></span>
+        <span class="catch__scan" aria-hidden="true"></span>
+        <span class="catch__rec"><i></i> Camera, during the test</span>
+      </div>
+      <div class="flag" role="img" aria-label="Flag: phone seen in camera, question 3, 74 percent, Rohan Bhatia">
+        <span class="flag__dot" aria-hidden="true"></span>
+        <div>
+          <b>Phone seen in camera · Q3 · 74%</b>
+          <span>Rohan Bhatia, saved beside the exam screen</span>
+        </div>
+      </div>
+      <figcaption class="tag">Real screen with sample data. Face blurred.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Quiet proof strip -->
+<section class="facts" aria-label="Facts">
+  <div class="wrap facts__in">
+    <div><b>35,000+</b><span>JEE questions in the shared bank, each with a difficulty</span></div>
+    <div><b>Phone, laptop, lab</b><span>Android app, Windows app or any browser</span></div>
+    <div><b>Stored in Mumbai</b><span>Each institute's data kept apart, never sold</span></div>
+    <div><b>A person decides</b><span>Flags never change a mark on their own</span></div>
+  </div>
+</section>
+
+<!-- 2b. What one copied topper costs: the visitor's own numbers -->
+<section class="band" id="cost" aria-labelledby="cost-h">
+  <div class="wrap cost">
+    <div>
+      <h2 id="cost-h">One copied topper can cost more than every test you run in a year.</h2>
+      <p class="lead">A scholarship is a fee you give up. When it goes to someone who copied, you lose the fee, and the student who earned it goes to another institute. Put in your own numbers.</p>
+    </div>
+    <form class="calc" data-calc aria-label="Calculator: fees at risk in your scholarship test" onsubmit="return false">
+      <p class="tag tag--ink">Example numbers. Change them to yours.</p>
+      <label>Students writing your scholarship test <input type="number" inputmode="numeric" min="1" value="500" data-k="students"></label>
+      <label>Scholarships you give <input type="number" inputmode="numeric" min="0" value="20" data-k="awards"></label>
+      <label>Average fee waived per scholarship (₹) <input type="number" inputmode="numeric" min="0" step="1000" value="50000" data-k="waiver"></label>
+      <label class="calc__range">If this many of them went to someone who copied <span><input type="range" min="0" max="40" value="10" data-k="share"><output data-o="share">10%</output></span><small>Your guess. Nobody knows until the camera check tells you.</small></label>
+      <div class="calc__out">
+        <div><span>Fees at risk</span><b data-o="risk">₹1,00,000</b></div>
+        <div><span>Chayan for this test, from</span><b data-o="cost">₹4,500</b><small>Your first test is free</small></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 3. Two ways copying is caught -->
+<section class="band" id="caught" aria-labelledby="caught-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="caught-h">Not a guess. Evidence you can show a parent.</h2>
+    </div>
+
+    <div class="two">
+      <article class="card">
+        <div class="ev" aria-label="The saved record, with sample data">
+          <p class="ev__title">Phone seen in camera · Q3 · 74% · full view</p>
+          <p class="ev__meta">Seen 6 Dec, 22:42 · android · 2 of 3 frames</p>
+          <div class="ev__pics">
+            <figure><img src="img/hero-camera.webp" width="480" height="640" alt="Camera photo, face blurred" loading="lazy"><figcaption>Camera · SHA-256<br><code>9636ad033d45</code></figcaption></figure>
+            <figure><img src="img/hero-exam.webp" width="474" height="1024" alt="Exam screen at the same second" loading="lazy"><figcaption>Exam screen · SHA-256<br><code>82c305ecdc14</code></figcaption></figure>
+          </div>
+          <p class="tag tag--ink">Real screen with sample data.</p>
+        </div>
+        <h3>A second phone in the camera</h3>
+        <p>While the student writes, the exam app's camera watches for another phone. When it sees one, it saves the camera photo beside the exam screen from that same second, with a fingerprint so nobody can swap it later.</p>
+      </article>
+
+      <article class="card">
+        <div class="same" data-same aria-label="Drawing: two students' answers, question by question. Four answers in a row land within the same second.">
+          <div class="same__row"><span class="same__who">Student A</span><span class="same__track" data-track="a"></span></div>
+          <div class="same__row"><span class="same__who">Student B</span><span class="same__track" data-track="b"></span></div>
+          <div class="same__axis"><span>Start</span><span>Time in the test →</span><span>End</span></div>
+          <p class="same__label"><b>Same answers, same second:</b> Q5 to Q8</p>
+          <p class="tag tag--ink">Drawing</p>
+        </div>
+        <h3>Two students answering together</h3>
+        <p>After the test, Chayan compares every pair of students. Two who keep picking the same answers within seconds of each other are flagged, with the questions listed. It needs no camera, so it catches copying in the room too.</p>
+      </article>
+    </div>
+
+    <p class="note">Every flag goes to a person at your institute to review. Nothing is punished automatically, and photos are kept 30 days unless you choose otherwise.</p>
+  </div>
+</section>
+
+<!-- 3b. Every feature, the problem it removes and what it saves -->
+<section class="band band--white" id="saves" aria-labelledby="saves-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="saves-h">Each one fixes something that costs you money today.</h2>
+    </div>
+
+    <div class="vgroup">
+      <div class="vgroup__head"><span class="vgroup__n">1</span><div><h3>Protect your scholarships and ranks</h3><p>Saves the fees you waive for students who didn't earn it, and your name when ranks go public.</p></div></div>
+      <ul class="vals">
+        <li><h4>Second phone in the camera</h4><p class="was">A phone below the screen feeds answers.</p><p class="now">The photo of that phone is saved beside the exam screen, from the same second.</p></li>
+        <li><h4>Answering together</h4><p class="was">Two friends on a call answer together. No camera sees it.</p><p class="now">Pairs picking the same answers within seconds are flagged, with the questions listed.</p></li>
+        <li><h4>App lock</h4><p class="was">A student switches to Google or WhatsApp mid-test.</p><p class="now">Android pins the test, Windows locks the desktop. Leaving hides the questions and shows in your console.</p></li>
+        <li><h4>Their name on every question</h4><p class="was">The paper is screenshotted into a WhatsApp group.</p><p class="now">Each student's name and roll number run across their screen, so a leaked screenshot names its source.</p></li>
+        <li><h4>One login, one phone</h4><p class="was">Someone else writes from the student's login.</p><p class="now">A login works on one device at a time; a new sign-in signs the old one out.</p></li>
+        <li><h4>Proof that holds up</h4><p class="was">A parent argues about a cancelled scholarship.</p><p class="now">Every catch is saved with the time and a fingerprint, and every view of a photo is logged.</p></li>
+      </ul>
+    </div>
+
+    <div class="vgroup">
+      <div class="vgroup__head"><span class="vgroup__n">2</span><div><h3>Cut what each test costs to run</h3><p>Saves hall rent, printing, invigilators and typing.</p></div></div>
+      <ul class="vals">
+        <li><h4>Online, on their own phone</h4><p class="was">A hall, printed papers and invigilators every time, and students from other towns can't come.</p><p class="now">Students write from home on a phone or laptop, or in your lab.</p></li>
+        <li><h4>PDF to questions</h4><p class="was">An operator types each paper, maths and diagrams, for hours.</p><p class="now">Upload the PDF. Questions come out with maths and diagrams, and the key is read from the last page.</p></li>
+        <li><h4>35,000+ question bank</h4><p class="was">Buying question banks, or copying from books.</p><p class="now">JEE Physics, Chemistry and Maths, each question with a difficulty. Build a paper in minutes.</p></li>
+        <li><h4>OMR on your own sheets</h4><p class="was">New OMR sheets, or a scanner machine.</p><p class="now">Scan the sheets you already print. Nothing to reprint.</p></li>
+        <li><h4>Live console</h4><p class="was">Phone calls from students whose test stopped.</p><p class="now">See every student as they write. Give one student extra time, or end the test, from one screen.</p></li>
+        <li><h4>Print-ready papers</h4><p class="was">Re-typing a paper in Word to print it.</p><p class="now">Print any paper with typeset maths, plus a teacher's copy with the answers.</p></li>
+      </ul>
+    </div>
+
+    <div class="vgroup">
+      <div class="vgroup__head"><span class="vgroup__n">3</span><div><h3>Give your teachers their Sundays back</h3><p>Saves marking, re-checking and report-writing hours.</p></div></div>
+      <ul class="vals">
+        <li><h4>Results the moment it ends</h4><p class="was">A weekend of marking and Excel.</p><p class="now">Marks, class analysis and a ranked Excel the minute the test closes.</p></li>
+        <li><h4>Answer key fix</h4><p class="was">One wrong key means re-marking everyone by hand.</p><p class="now">Fix it once. Everyone affected is re-marked, and the reason is recorded.</p></li>
+        <li><h4>What to reteach</h4><p class="was">Guessing what to revise on Monday.</p><p class="now">The chapters that cost the most marks, ranked, with how many students lost them.</p></li>
+        <li><h4>Rough work, read by AI</h4><p class="was">No time to see why 200 students got Q7 wrong.</p><p class="now">AI suggests the step that went wrong; a teacher agrees or changes it first.</p></li>
+        <li><h4>Hinglish assistant</h4><p class="was">Setting a paper takes an evening.</p><p class="now">“Rotation pe zyada, thoda aasan.” It builds or changes the paper as you say it.</p></li>
+        <li><h4>Score on submit</h4><p class="was">Students and parents calling all evening to ask the marks.</p><p class="now">Each student sees their total and subject marks the moment they submit.</p></li>
+      </ul>
+    </div>
+
+    <div class="vgroup">
+      <div class="vgroup__head"><span class="vgroup__n">4</span><div><h3>Keep students, and their fees</h3><p>Saves the students who quietly drop out, and the renewals parents don't make.</p></div></div>
+      <ul class="vals">
+        <li><h4>Below their usual</h4><p class="was">You notice a falling student only when they leave.</p><p class="now">After each test, a list of who scored below their own usual, to call on Monday.</p></li>
+        <li><h4>Parent page and monthly report</h4><p class="was">Parents can't see what their fees are buying.</p><p class="now">Results, attendance and a monthly report on one page, with no app to install.</p></li>
+        <li><h4>Reteach it live</h4><p class="was">Recorded lectures get shared for free.</p><p class="now">A live class with every student's name across the board, so a leaked copy names its owner. <span class="pill pill--light">In preview</span></p></li>
+        <li><h4>A report, not a rank</h4><p class="was">A low rank on the notice board, and the student stops coming.</p><p class="now">Each student sees their own report and what to fix. You still get every mark in Excel.</p></li>
+        <li><h4>Absence alerts</h4><p class="was">Parents learn about missed classes at the PTM.</p><p class="now">Parents hear the same day when their child misses class.</p></li>
+        <li><h4>Attendance in a tap</h4><p class="was">Paper registers nobody reads, and gaps when a teacher is away.</p><p class="now">A teacher's register, a one-day link for a stand-in teacher, or a spreadsheet import.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Product tour: real screens, moving -->
+<section class="band band--dark" id="tour" aria-labelledby="tour-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="tour-h">One test, from your PDF to the reteach list.</h2>
+    </div>
+
+    <div class="tour" data-tour>
+      <div class="tour__tabs" role="tablist" aria-label="Steps of one test">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><i>1</i>Upload your paper</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><i>2</i>Make the test</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><i>3</i>Watch it live</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><i>4</i>Results at once</button>
+        <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><i>5</i>Reteach it live</button>
+        <button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><i>6</i>Read the rough work</button>
+      </div>
+
+      <div class="tour__stage">
+        <div class="tour__screen">
+          <div class="tour__bar" aria-hidden="true"><i></i><i></i><i></i><span class="tour__progress"><span></span></span></div>
+          <div role="tabpanel" id="p1" aria-labelledby="t1" class="tour__panel">
+            <video muted playsinline preload="none" data-m="600x750" poster="img/loops/upload.webp" width="960" height="648"><source src="img/loops/upload.webm" type="video/webm"><source src="img/loops/upload.mp4" type="video/mp4"></video>
+          </div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2" class="tour__panel" hidden>
+            <video muted playsinline preload="none" data-m="600x450" poster="img/loops/maketest.webp" width="960" height="648"><source src="img/loops/maketest.webm" type="video/webm"><source src="img/loops/maketest.mp4" type="video/mp4"></video>
+          </div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3" class="tour__panel" hidden>
+            <video muted playsinline preload="none" data-m="600x516" poster="img/loops/console.webp" width="960" height="648"><source src="img/loops/console.webm" type="video/webm"><source src="img/loops/console.mp4" type="video/mp4"></video>
+          </div>
+          <div role="tabpanel" id="p4" aria-labelledby="t4" class="tour__panel" hidden>
+            <video muted playsinline preload="none" data-m="600x508" poster="img/loops/results.webp" width="960" height="648"><source src="img/loops/results.webm" type="video/webm"><source src="img/loops/results.mp4" type="video/mp4"></video>
+          </div>
+          <div role="tabpanel" id="p5" aria-labelledby="t5" class="tour__panel" hidden>
+            <video muted playsinline preload="none" poster="img/loops/watermark.webp" width="960" height="518"><source src="img/loops/watermark.webm" type="video/webm"><source src="img/loops/watermark.mp4" type="video/mp4"></video>
+          </div>
+          <div role="tabpanel" id="p6" aria-labelledby="t6" class="tour__panel" hidden>
+            <video muted playsinline preload="none" poster="img/loops/roughwork.webp" width="960" height="464"><source src="img/loops/roughwork.webm" type="video/webm"><source src="img/loops/roughwork.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <div class="tour__words" aria-live="polite">
+          <p class="tour__step" data-cap="p1"><b>Upload your paper as a PDF.</b> Each question comes out beside the original page, maths and diagrams kept, and the answer key is read from the last page. You check, then add.</p>
+          <p class="tour__step" data-cap="p2" hidden><b>Pick the paper, the batch and the time.</b> Turn on the camera check and the app lock. Students can start at one time, like NTA, or any time in a window.</p>
+          <p class="tour__step" data-cap="p3" hidden><b>Watch every student as they write.</b> Who is writing, how many answered, time left. Give one student extra time, or end the test for everyone.</p>
+          <p class="tour__step" data-cap="p4" hidden><b>Results the moment it ends.</b> Class accuracy, how the marks fell, and who scored below their own usual, so you know whom to call on Monday.</p>
+          <p class="tour__step" data-cap="p5" hidden><b>Reteach on the same day, live.</b> Your board on every student's phone, with their name and roll number across it. If a recording leaks, you know whose copy it was. <span class="pill">In preview</span></p>
+          <p class="tour__step" data-cap="p6" hidden><b>See where the marks were lost.</b> Students photograph their rough sheet; AI suggests the exact step that went wrong, and a teacher agrees or changes it before the student sees it.</p>
+          <p class="tag tag--dark">Real screens with sample data, sped up.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. How to start: three steps, nothing to install for you -->
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="how-h">Your first test, in three steps.</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="steps__n">1</span><h3>Send your paper on WhatsApp</h3><p>The PDF and its answer key, and your list of students in any Excel or file. Nothing to learn or install on your side.</p></li>
+      <li><span class="steps__n">2</span><h3>We set it up with you</h3><p>Timing, the camera check and the app lock, on a short call with your exam-cell person. Students install the exam app before the day.</p></li>
+      <li><span class="steps__n">3</span><h3>Students write, you see everything</h3><p>From home or your lab. The ranked list, marks and the copying report come the moment it ends, so you decide scholarships on facts.</p></li>
+    </ol>
+    <div class="cta-row">
+      <a class="btn btn--haldi js-send" href="#start">Run your first test free</a>
+      <p class="promise js-promise" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Price: one number, the first test free -->
+<section class="band band--white" id="price" aria-labelledby="price-h">
+  <div class="wrap price">
+    <div>
+      <h2 id="price-h">Pay for the tests you run.</h2>
+      <p class="lead">No yearly contract and nothing to buy up front. Your first test is free, so you see the results and the copying report before you pay anything.</p>
+      <p class="lead">A 500-student scholarship test costs from ₹4,500. One scholarship kept from a student who copied pays for it many times over.</p>
+    </div>
+    <div class="price__card">
+      <p class="price__from">From</p>
+      <p class="price__num">₹9<small>per student, per test</small></p>
+      <ul class="ticks">
+        <li>Scholarship tests and weekly tests</li>
+        <li>Online on phone, laptop or lab</li>
+        <li>Camera check, app lock, copying report</li>
+        <li>Marks, reports and the reteach list</li>
+        <li>OMR on your own sheets, too</li>
+      </ul>
+      <a class="btn btn--neel js-send" href="#start">Run your first test free</a>
+      <p class="price__small">We tell you the exact price for your student count before your second test.</p>
+      <p class="price__client"><img src="img/fiitjee.svg" width="100" height="24" alt="FIITJEE" loading="lazy"> <span>Ranchi runs its online tests on Chayan.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Honest by design -->
+<section class="band" id="honest" aria-labelledby="honest-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="honest-h">What we promise, and what we don't do yet.</h2>
+    </div>
+    <div class="honest">
+      <ul class="principles">
+        <li><b>A person releases every result.</b> One named person at your institute; a teacher can ask, never do it alone.</li>
+        <li><b>Flags never change a mark.</b> Every cheating flag waits for a person to review it.</li>
+        <li><b>No student sees a rank.</b> They see their own report. You still get every mark in Excel.</li>
+        <li><b>Your students' data stays yours.</b> Stored in Mumbai, kept apart from every other institute, never sold or shared. Camera photos need consent, and every view of them is logged.</li>
+      </ul>
+      <div class="notyet" id="notyet">
+        <h3 class="notyet__h">Not built yet <small>(updated 7 Dec 2026)</small></h3>
+        <ul>
+          <li>The camera check needs our Android or Windows exam app. A browser alone can't do it.</li>
+          <li>There is no Mac exam app yet.</li>
+          <li>The shared question bank covers JEE Physics, Chemistry and Maths. For NEET Biology, bring your own questions.</li>
+          <li>We haven't yet measured how often rough-work suggestions are right on real institutes' sheets. A teacher checks each one first.</li>
+          <li>Student and parent screens are in English. The assistant takes Hindi and Hinglish.</li>
+          <li>Live classes are in preview.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="band band--white" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div>
+      <h2 id="faq-h">Before you run a test.</h2>
+    </div>
+    <div class="faq__list">
+      <details><summary>Can we run a scholarship test for students who haven't joined yet?</summary><p>Yes. Send the list of students who registered, in any Excel or file. Chayan reads the columns and adds them to the test, and each student gets their own sign-in.</p></details>
+      <details><summary>How do we decide scholarships from the result?</summary><p>Review the copying flags first, then export the ranked result to Excel and apply your own slabs. The flags show you which top ranks to look at before you announce.</p></details>
+      <details><summary>Do we have to leave Classplus or our OMR vendor?</summary><p>No. Keep what you use for classes and fees. Start by running one test on Chayan beside what you use today.</p></details>
+      <details><summary>How does the camera check work, and is it fair to students?</summary><p>The exam app takes camera photos during the test and looks for another phone. Students agree to it first. A flag only marks a moment for a teacher to look at, with the photo beside the exam screen; it never changes a mark. Photos are kept 30 days unless you choose otherwise.</p></details>
+      <details><summary>What if a student's internet drops?</summary><p>Each answer is saved as it is marked. If answers aren't getting through, the screen tells the student plainly and keeps trying, and you see it in the live console.</p></details>
+      <details><summary>Can students just switch apps to search the answer?</summary><p>With the app lock on, the Android app pins the test to the screen and the Windows app runs full screen. Leaving it hides the questions and shows up in your live console.</p></details>
+      <details><summary>Will it read our OMR sheets too?</summary><p>Yes. Send a blank sheet and your answer key; we set up your layout, so you reprint nothing. Online and paper results join the same list. No sheets yet? <a href="omr-sheet/">Print our free 180-question OMR sheet</a>.</p></details>
+      <details><summary>Can I still publish a merit list?</summary><p>Yes. Export any released result to Excel and sort it for your notice board. Chayan itself never shows a student their position.</p></details>
+      <details><summary>Do my staff need training?</summary><p>If they use WhatsApp and a browser, they can run a test. We go through your first test with your exam-cell person on a call.</p></details>
+      <p class="faq__guide"><a href="online-scholarship-test/">Read the full guide: how to run an online scholarship test without copying →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Start -->
+<section class="band band--dark start" id="start" aria-labelledby="start-h">
+  <div class="wrap start__in">
+    <div>
+      <h2 id="start-h">Run your next test on Chayan. The first one is free.</h2>
+      <p class="lead">Send us your paper. We set it up with you and you see the results, and who copied, the same day.</p>
+      <a class="btn btn--haldi js-send js-wa-only" href="#start" hidden>Message us on WhatsApp</a>
+      <div class="founder" data-founder hidden></div>
+    </div>
+    <form class="form" id="start-form" name="send-one-test" novalidate>
+      <p class="form__h" data-form-h>Leave your number and we'll message you on WhatsApp.</p>
+      <label for="f-phone">Mobile number (WhatsApp)</label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required>
+      <label for="f-inst">Institute and city</label>
+      <input id="f-inst" name="institute" type="text" autocomplete="organization">
+      <button class="btn btn--haldi" type="submit">Send</button>
+      <p class="form__status" id="f-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="brand brand--foot">chayan <span>by Chayan Labs</span></p>
+    <nav aria-label="More"><a href="online-scholarship-test/">Guide: an online scholarship test without copying</a><a href="omr-sheet/">Free OMR sheet (PDF)</a><a href="google-forms-online-test/">Google Forms for tests?</a><a href="sample.html">A sample student report</a><a href="about.html">About the name</a><a href="privacy.html">Privacy</a></nav>
+    <p class="foot__co" data-company hidden></p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn--haldi js-send" href="#start">Run your first test free</a>
+  <a class="mbar__call" data-phone-bar hidden aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></a>
+</div>
+
+<script src="site.js?v=2026120806" defer></script>
 </body>
 </html>
