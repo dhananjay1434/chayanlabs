@@ -1,0 +1,18 @@
+/* The privacy page */
+.pv__hero { background: radial-gradient(900px 500px at 80% 30%, #3430a0, transparent 70%), var(--neel); color: var(--kagaz); padding-block: clamp(64px, 9vw, 130px) clamp(40px, 5vw, 64px); }
+.pv__hero h1 { font-size: clamp(56px, 10vw, 148px); line-height: .9; letter-spacing: -.055em; } .pv__hero em { font-style: normal; color: var(--haldi); }
+.pv__hero p { margin-top: 26px; font-size: clamp(18px, 1.700vw, 22px); color: var(--mist-2); }
+.pv__short { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.pv__short li { border-top: 3px solid var(--haldi); padding-top: 16px; color: var(--mist-2); font-size: 16px; line-height: 1.45; }
+.pv__short b { display: block; font-size: clamp(24px, 2.300vw, 32px); letter-spacing: -.04em; color: var(--kagaz); line-height: 1.15; margin-bottom: 4px; }
+.pv { display: grid; grid-template-columns: 250px minmax(0, 720px); gap: clamp(32px, 7vw, 120px); padding-block: clamp(48px, 7vw, 96px); }
+.pv__toc { position: sticky; top: 98px; align-self: start; display: grid; gap: 2px; }
+.pv__toc a { text-decoration: none; color: var(--slate); font-size: 16px; line-height: 1.3; padding: 8px 0; } .pv__toc a:hover { color: var(--neel); }
+.pv__text section { scroll-margin-top: 90px; } .pv__text section + section { margin-top: clamp(52px, 6vw, 80px); }
+.pv__text h2 { font-size: clamp(30px, 3.400vw, 46px); line-height: 1.04; margin-bottom: 20px; }
+.pv__text p, .pv__text li { font-size: 18px; line-height: 1.6; } .pv__text p + p, .pv__text ul + p, .pv__text p + ul, .pv__table + p { margin-top: 16px; }
+.pv__text ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; } .pv__text li::marker { color: #b87200; }
+.pv__text p a, .pv__text li a { text-underline-offset: 3px; }
+.pv__table { overflow-x: auto; } .pv__text table { width: 100%; border-collapse: collapse; font-size: 17px; } .pv__text th { text-align: left; font-weight: 600; color: var(--slate); font-size: 15px; } .pv__text th, .pv__text td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.4; } .pv__text td:first-child { font-weight: 600; width: 44%; }
+.pv__ask { margin-top: 28px; background: var(--neel); color: var(--kagaz); border-radius: 26px; padding: clamp(26px, 4vw, 44px); display: grid; gap: 14px; justify-items: start; } .pv__ask h3 { font-size: 30px; } .pv__text .pv__ask p { margin: 0; color: var(--mist-2); }
+@media (max-width: 860px) { .pv__short { grid-template-columns: 1fr 1fr; } .pv { grid-template-columns: minmax(0, 1fr); } .pv__toc { display: none; } }

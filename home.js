@@ -5,6 +5,12 @@
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), film = FILM || (local ? "film/chayan-film.mp4" : "");
 
+  /* Weighted scrolling for a mouse wheel (vendor/lenis.min.js); touch and trackpads on phones keep their own */
+  if (window.Lenis && matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.style.scrollBehavior = "auto";
+    new window.Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
+  }
+
   const dlg = $("#film"), btn = $("[data-film]");
   if (film && dlg && btn && dlg.showModal) {
     btn.hidden = false; $("[data-nofilm]").hidden = true;
