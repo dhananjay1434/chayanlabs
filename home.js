@@ -27,13 +27,6 @@
   const read = () => { tick = false; if (line) line.style.setProperty("--p", (scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4)); };
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(read); } }, { passive: true }); read();
 
-  /* The hero scene leans towards the pointer */
-  const tilt = $("[data-tilt]"), hero = $(".hero");
-  if (tilt && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    tilt.style.setProperty("--rx", ((e.clientX - r.left) / r.width * 10 - 5).toFixed(2)); tilt.style.setProperty("--ry", (5 - (e.clientY - r.top) / r.height * 10).toFixed(2));
-  });
-
   /* The money: every slider shows its number; the two bars keep the true ratio */
   const calc = $("[data-calc]");
   if (calc) {
@@ -49,31 +42,12 @@
     calc.addEventListener("input", draw); draw();
   }
 
-  /* 42 students, by the answer they chose: A 3, B 8 (right), C 26, D 3, blank 2 */
-  const cls = $("[data-class]");
-  if (cls) {
-    let x = 0;
-    [["A", 3, 2, ""], ["B ✓", 8, 2, "b"], ["C", 26, 3, "c"], ["D", 3, 2, ""], ["–", 2, 2, ""]].forEach(([l, n, w, k]) => {
-      for (let j = 0; j < n; j++) { const i = document.createElement("i"); i.className = k; i.style.cssText = `--x:${x + (j % w)};--y:${Math.floor(j / w)};--d:${Math.random().toFixed(2)}`; cls.append(i); }
-      const s = document.createElement("span"); s.textContent = l; s.style.cssText = `--x:${x};--w:${w}`; cls.append(s); x += w + 0.6;
-    });
-  }
-
-  /* Two students' answers: five in a row in the same second */
-  const pairs = $("[data-pairs]");
-  if (pairs) [0, 1].forEach((r) => "BDACBDAC".split("").forEach((c, i) => { const b = document.createElement("b"); b.textContent = c; b.style.setProperty("--i", i); if (i > 1 && i < 7) b.classList.add("hit"); if (!r) b.classList.add("top"); pairs.append(b); }));
-
-  const steps = $$("[data-go]"), stage = $("[data-stage]");
-  if (!("IntersectionObserver" in window)) { $$(".scene, [data-mark]").forEach((s) => s.classList.add("in")); steps.forEach((s) => s.classList.add("on")); return; }
+    if (!("IntersectionObserver" in window)) { $$(".scene").forEach((s) => s.classList.add("in")); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.28 });
   $$(".scene").forEach((s) => io.observe(s));
-  /* The step nearest the reading line drives the stage */
-  const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { steps.forEach((s) => s.classList.toggle("on", s === e.target)); stage.dataset.step = e.target.dataset.go; } }), { rootMargin: matchMedia("(max-width: 860px)").matches ? "-70% 0px -18% 0px" : "-45% 0px -45% 0px" });
-  steps.forEach((s) => so.observe(s));
-  if (steps[0]) steps[0].classList.add("on");
-
-  const mark = $("[data-mark]");
-  if (mark) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { mark.classList.add("in"); o.disconnect(); } }, { threshold: 0.5 }).observe(mark);
+  /* The catch plays when its beat arrives, not at page load */
+  const grab = $(".catch");
+  if (grab) { requestAnimationFrame(() => requestAnimationFrame(() => grab.classList.remove("is-on"))); new IntersectionObserver((es) => grab.classList.toggle("is-on", es[0].isIntersecting), { threshold: 0.6 }).observe(grab); }
 
   /* Try a colour */
   const br = $("[data-brand]");

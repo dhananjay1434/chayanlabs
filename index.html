@@ -25,7 +25,7 @@
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=2026120805">
 <link rel="stylesheet" href="brand.css?v=20261222">
-<link rel="stylesheet" href="home.css?v=2026122203">
+<link rel="stylesheet" href="home.css?v=2026122306">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -166,6 +166,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<canvas id="world" aria-hidden="true"></canvas>
 <div class="intro" aria-hidden="true"></div>
 <header class="top">
   <span class="progress" aria-hidden="true"></span>
@@ -189,7 +190,7 @@
 <main id="main">
 
 <!-- 1. Hero: the pain, the proof, one action -->
-<section class="hero" aria-labelledby="hero-h">
+<section class="hero beat0" data-beat aria-labelledby="hero-h">
   <div class="wrap hero__in">
     <div class="hero__copy">
       <p class="hero__kicker">Online scholarship test software for JEE and NEET coaching</p>
@@ -207,7 +208,15 @@
       </ul>
     </div>
 
-    <figure class="catch" data-tilt aria-label="A real catch, with sample data: the exam screen, and the camera photo with another phone in it">
+    
+  </div>
+</section>
+
+<!-- 2. The story: the tiles behind the page rebuild themselves for each beat (world.js) -->
+<div id="caught">
+<section class="beat beat--phone" data-beat aria-labelledby="b1"><div class="beat__pin wrap">
+  <div class="beat__copy"><h2 id="b1">There was a <em>second phone.</em></h2><p>The student's own front camera watches for one. The moment it appears, your console shows it live, with his name, and the photo is saved beside his exam screen from the same second.</p></div>
+  <figure class="catch" aria-label="A real catch, with sample data: the exam screen, and the camera photo with another phone in it">
       <div class="catch__phone">
         <img src="img/hero-exam.webp" width="474" height="1024" alt="The student's exam screen: Question 3, with their name as a watermark" fetchpriority="high">
       </div>
@@ -224,42 +233,27 @@
           <span>Rohan Bhatia, saved beside the exam screen</span>
         </div>
       </div>
-      <figcaption class="tag">Real screen with sample data. Face blurred.</figcaption>
+      <figcaption class="tag">Real photo and screen, sample student, face blurred.</figcaption>
     </figure>
-  </div>
-</section>
-
-<!-- 2. Quiet proof strip -->
-<section class="facts" aria-label="Facts">
-  <div class="wrap facts__in">
-    <div><b data-count="35000">35,000+</b><span>JEE questions in the shared bank, each with a difficulty</span></div>
-    <div><b>Phone, laptop, lab</b><span>Android app, Windows app or any browser</span></div>
-    <div><b>Stored in Mumbai</b><span>Each institute's data kept apart, never sold</span></div>
-    <div><b>A person decides</b><span>Flags never change a mark on their own</span></div>
-  </div>
-</section>
-
-<!-- 3. The catch, told as you scroll -->
-<section class="story" id="caught" aria-labelledby="caught-h">
-  <div class="wrap story__in">
-    <div class="story__stage" data-stage data-step="0" aria-hidden="true">
-      <div class="st-cam"><img src="img/hero-camera.webp" width="480" height="640" alt="" loading="lazy"><i class="st-scan"></i><i class="st-box"></i></div>
-      <div class="st-exam"><img src="img/hero-exam.webp" width="474" height="1024" alt="" loading="lazy"></div>
-      <span class="st-same">Same second</span>
-      <div class="st-pairs" data-pairs></div>
-    </div>
-    <div class="story__steps">
-      <h2 id="caught-h" class="story__h">Not a guess. <em>Evidence.</em></h2>
-      <article data-go="0"><h3>The camera sees the second phone.</h3><p>While the student writes, the exam app's camera watches for another phone. Your console shows it live, with the student's name.</p></article>
-      <article data-go="1"><h3>Saved beside his exam screen, from the same second.</h3><p>Each photo carries a fingerprint so nobody can swap it later. When a parent argues, you have the picture.</p></article>
-      <article data-go="2"><h3>No phone in sight? It compares every pair.</h3><p>Two students who keep picking the same answers within seconds of each other are flagged, with the questions listed. No camera needed, so it catches copying in the room too.</p></article>
-      <p class="story__note">Every flag goes to a person at your institute. Nothing is punished automatically, and photos are kept 30 days unless you choose otherwise. <span>Real photo and screen, sample student, face blurred. The pairs are a drawing.</span></p>
-    </div>
-  </div>
-</section>
+</div></section>
+<section class="beat" data-beat aria-labelledby="b2"><div class="beat__pin wrap">
+  <div class="beat__copy"><h2 id="b2">Or no phone. Just <em>a friend.</em></h2><p>After the test, Chayan compares every pair of students. Two who keep picking the same answers within seconds of each other are flagged, with the questions listed. It catches copying in the room too.</p><p class="beat__note">Every flag goes to a person at your institute. Nothing is punished automatically, and photos are kept 30 days unless you choose otherwise.</p></div>
+</div></section>
+<section class="beat" data-beat aria-labelledby="b3"><div class="beat__pin wrap">
+  <div class="beat__copy"><h2 id="b3">42 students. 26 made the <em>same mistake.</em></h2><p>Each block is one student, stacked by the answer they chose. So Monday's class plans itself: the chapters that cost the most marks, ranked.</p><img class="reteach" src="img/v3/reteach.webp" width="1000" height="500" alt="What to reteach: Current Electricity cost 31% of the lost marks, across 29 students" loading="lazy"></div>
+</div></section>
+<section class="beat beat--why" data-beat aria-labelledby="b4"><div class="beat__pin wrap">
+  <div class="beat__copy"><h2 id="b4">Marks tell you what.<br>Chayan tells you</h2><span class="beat__word">why.</span></div>
+</div></section>
+</div>
 
 <!-- 4. One test, start to finish: one idea per screen -->
-<div id="tour">
+<div id="tour" class="sheet">
+<section class="scene scene--rough" aria-labelledby="s4"><div class="wrap scene__in">
+  <div class="scene__copy"><p class="chap"><i></i>The rough sheet</p><h2 id="s4">Marks say he lost one.<br>This says <em>why.</em></h2><p>Students photograph their rough work. AI suggests the exact step that went wrong, and a teacher agrees or changes it before the student sees it.</p></div>
+  <div class="scene__art art-rough" role="img" aria-label="A student's handwritten working with one line highlighted, and the suggested reason: the work done by friction is never subtracted"><div class="ar-sheet"><img src="img/v3/rough.webp" width="1040" height="573" alt="" loading="lazy"><i></i></div><img class="ar-find" src="img/v3/finding.webp" width="1000" height="790" alt="" loading="lazy"></div>
+</div></section>
+
 <section class="scene scene--neel" aria-labelledby="s1"><div class="wrap scene__in">
   <div class="scene__copy"><p class="chap"><i></i>Your paper</p><h2 id="s1">A PDF goes in.<br><em>Questions</em> come out.</h2><p>Maths and diagrams kept, answer key read from the last page. Nothing enters your bank until you include it.</p></div>
   <div class="scene__art art-paper" role="img" aria-label="A printed question sheet is scanned and turns into separate, editable questions">
@@ -271,16 +265,6 @@
 <section class="scene scene--ivory" aria-labelledby="s2"><div class="wrap scene__in scene__in--stack">
   <div class="scene__copy"><p class="chap"><i></i>Test day</p><h2 id="s2">Light gayi? <em>One tap</em> gives the time back.</h2><p>See every student as they write: who has started, how many answered, time left. Give one student extra minutes without touching anyone else.</p></div>
   <div class="scene__art art-live" role="img" aria-label="The live console: each student's status, answers and time left, with five extra minutes given to one student"><img src="img/v3/live.webp" width="1300" height="427" alt="" loading="lazy"><span class="al-ring"></span></div>
-</div></section>
-
-<section class="scene scene--neel" aria-labelledby="s3"><div class="wrap scene__in">
-  <div class="scene__copy"><p class="chap"><i></i>The minute it ends</p><h2 id="s3">42 students.<br>26 made the <em>same mistake.</em></h2><p>So Monday's class plans itself: the chapters that cost the most marks, ranked, and who scored below their own usual.</p><img class="reteach" src="img/v3/reteach.webp" width="1000" height="500" alt="What to reteach: Current Electricity cost 31% of the lost marks, across 29 students" loading="lazy"></div>
-  <div class="scene__art art-class" data-class role="img" aria-label="Forty-two squares, one per student, stack up by the answer they chose. Most chose C."></div>
-</div></section>
-
-<section class="scene scene--rough" aria-labelledby="s4"><div class="wrap scene__in">
-  <div class="scene__copy"><p class="chap"><i></i>The rough sheet</p><h2 id="s4">Marks say he lost one.<br>This says <em>why.</em></h2><p>Students photograph their rough work. AI suggests the exact step that went wrong, and a teacher agrees or changes it before the student sees it.</p></div>
-  <div class="scene__art art-rough" role="img" aria-label="A student's handwritten working with one line highlighted, and the suggested reason: the work done by friction is never subtracted"><div class="ar-sheet"><img src="img/v3/rough.webp" width="1040" height="573" alt="" loading="lazy"><i></i></div><img class="ar-find" src="img/v3/finding.webp" width="1000" height="790" alt="" loading="lazy"></div>
 </div></section>
 
 <section class="duo" aria-label="Parents, and your own brand"><div class="wrap duo__in">
@@ -295,6 +279,16 @@
 </div></section>
 <p class="wrap samples">Real screens with sample data. Institute names on them are made up.</p>
 </div>
+
+<!-- 2. Quiet proof strip -->
+<section class="facts" aria-label="Facts">
+  <div class="wrap facts__in">
+    <div><b data-count="35000">35,000+</b><span>JEE questions in the shared bank, each with a difficulty</span></div>
+    <div><b>Phone, laptop, lab</b><span>Android app, Windows app or any browser</span></div>
+    <div><b>Stored in Mumbai</b><span>Each institute's data kept apart, never sold</span></div>
+    <div><b>A person decides</b><span>Flags never change a mark on their own</span></div>
+  </div>
+</section>
 
 <!-- 5. Everything it does: the full list, folded -->
 <section class="band band--white" id="saves" aria-labelledby="saves-h">
@@ -442,9 +436,8 @@
 </section>
 
 <!-- 9. Start -->
-<section class="end start" id="start" aria-labelledby="start-h">
+<section class="end start" id="start" data-beat aria-labelledby="start-h">
   <div class="wrap end__in">
-    <div class="bigmark" data-mark aria-hidden="true"><i style="--x:0;--y:0"></i><i style="--x:1;--y:0"></i><i style="--x:2;--y:0" class=a></i><i style="--x:0;--y:1"></i><i style="--x:0;--y:2"></i><i style="--x:1;--y:2"></i><i style="--x:2;--y:2"></i></div>
     <div>
       <h2 id="start-h">Run your next test on Chayan. <em>The first one is free.</em></h2>
       <p class="lead">Send us your paper. We set it up with you and you see the results, and who copied, the same day.</p>
@@ -481,6 +474,7 @@
 </div>
 
 <script src="site.js?v=2026120806" defer></script>
-<script src="home.js?v=2026122202" defer></script>
+<script src="world.js?v=2026122306" defer></script>
+<script src="home.js?v=2026122306" defer></script>
 </body>
 </html>
