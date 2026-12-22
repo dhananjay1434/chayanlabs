@@ -1,0 +1,6 @@
+/* Chayan brand, shared by every page: Geist, tight headings. Loads after site.css or styles.css. */
+@font-face { font-family: "Geist"; src: url(/fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --font: "Geist", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif; --mono: var(--font); }
+body { font-family: var(--font); font-variation-settings: normal; letter-spacing: -.011em; }
+h1, h2, h3 { font-family: var(--font); font-weight: 700; letter-spacing: -.04em; font-variation-settings: normal; }
+.brand { letter-spacing: -.045em; }

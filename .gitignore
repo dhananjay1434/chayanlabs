@@ -1,3 +1,6 @@
 README.md
 *.zip
 .DS_Store
+
+# the film is hosted elsewhere; a local copy plays in previews
+film/
