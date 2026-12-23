@@ -1,37 +1,17 @@
-/* Homepage v3 motion. The page reads correctly without this file. */
+/* Homepage v4 motion. The page reads correctly without this file. */
 (function () {
   /* The film: a file path or URL of an .mp4, or "" to hide the button until it is hosted. */
   const FILM = "";
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
-  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), film = FILM || (local ? "film/chayan-film.mp4" : "");
-
-  /* Weighted scrolling for a mouse wheel (vendor/lenis.min.js); touch and trackpads on phones keep their own */
-  if (window.Lenis && matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
-    document.documentElement.style.scrollBehavior = "auto";
-    new window.Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
-  }
 
   const dlg = $("#film"), btn = $("[data-film]");
-  if (film && dlg && btn && dlg.showModal) {
+  if (FILM && dlg && btn && dlg.showModal) {
     btn.hidden = false; $("[data-nofilm]").hidden = true;
     const v = $("video", dlg);
-    btn.addEventListener("click", () => { if (!v.src) v.src = film; dlg.showModal(); v.play().catch(() => {}); });
+    btn.addEventListener("click", () => { if (!v.src) v.src = FILM; dlg.showModal(); v.play().catch(() => {}); });
     dlg.addEventListener("close", () => v.pause());
     dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".film__x")) dlg.close(); });
   }
-
-  /* The opening lands on the logo's amber square; the header line shows how far you've read */
-  const cell = $('.top .brand svg rect[fill="#f2a516"]'), intro = $(".intro"), root = document.documentElement;
-  if (cell && intro) {
-    const r = cell.getBoundingClientRect(), v = Math.max(innerWidth, innerHeight);
-    intro.style.setProperty("--lx", r.left + "px"); intro.style.setProperty("--ly", r.top + "px"); intro.style.setProperty("--ls", r.width / v);
-    intro.addEventListener("animationend", () => intro.remove());
-    if (scrollY > 80) intro.remove();
-  }
-  const line = $(".progress");
-  let tick = false;
-  const read = () => { tick = false; if (line) line.style.setProperty("--p", (scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4)); };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(read); } }, { passive: true }); read();
 
   /* The money: every slider shows its number; the two bars keep the true ratio */
   const calc = $("[data-calc]");
@@ -43,28 +23,43 @@
       $('[data-show="awards"]', calc).textContent = get("awards");
       $('[data-show="waiver"]', calc).textContent = inr(get("waiver"));
       const risk = get("awards") * get("waiver") * get("share") / 100, cost = get("students") * 9, top = Math.max(risk, cost, 1);
-      $('[data-bar="risk"]', calc).style.setProperty("--h", (74 * risk / top).toFixed(2)); $('[data-bar="cost"]', calc).style.setProperty("--h", (74 * cost / top).toFixed(2));
+      $('[data-bar="risk"]', calc).style.setProperty("--h", (100 * risk / top).toFixed(2)); $('[data-bar="cost"]', calc).style.setProperty("--h", (100 * cost / top).toFixed(2));
     };
     calc.addEventListener("input", draw); draw();
   }
 
-    if (!("IntersectionObserver" in window)) { $$(".scene").forEach((s) => s.classList.add("in")); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.28 });
-  $$(".scene").forEach((s) => io.observe(s));
-  /* The catch plays when its beat arrives, not at page load */
-  const grab = $(".catch");
-  if (grab) { requestAnimationFrame(() => requestAnimationFrame(() => grab.classList.remove("is-on"))); new IntersectionObserver((es) => grab.classList.toggle("is-on", es[0].isIntersecting), { threshold: 0.6 }).observe(grab); }
-
-  /* Try a colour */
+  /* Try a colour: the new screen fades in once it has loaded */
   const br = $("[data-brand]");
   if (br) {
-    const img = $(".art-brand img", br), bs = $$("[data-c]", br);
-    let auto = 0, n = 0;
-    const set = (b) => { bs.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); br.style.setProperty("--b", b.dataset.c); img.src = `img/v3/brand${b.dataset.i}.webp`; };
-    bs.forEach((b) => b.addEventListener("click", () => { clearInterval(auto); auto = -1; set(b); }));
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver((es) => {
-      if (auto === -1) return; clearInterval(auto);
-      if (es[0].isIntersecting) auto = setInterval(() => set(bs[(n = (n + 1) % bs.length)]), 1800);
-    }, { threshold: 0.5 }).observe(br);
+    const box = $(".art-brand", br), bs = $$("[data-i]", br);
+    let want = "0";
+    bs.forEach((b) => b.addEventListener("click", () => {
+      want = b.dataset.i;
+      bs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const old = $$("img", box).pop(), img = old.cloneNode();
+      img.loading = "eager"; img.className = "out"; img.src = `img/v3/brand${want}.webp`;
+      img.decode().then(() => {
+        if (want !== b.dataset.i) return;
+        box.append(img); img.getBoundingClientRect(); img.className = "";
+        setTimeout(() => old.remove(), 500);
+      }).catch(() => {});
+    }));
   }
+
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("motion");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: 0.45 });
+  $$("[data-see]").forEach((s) => io.observe(s));
+
+  /* Scroll drives two things: which part of the proof is showing, and how close the product screens are */
+  const pin = $("[data-pin]"), grow = $$("[data-grow]");
+  let tick = false;
+  const read = () => {
+    tick = false;
+    const r = pin.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - innerHeight), step = p < 0.16 ? "0" : p < 0.46 ? "1" : p < 0.72 ? "2" : "3";
+    if (pin.dataset.step !== step) pin.dataset.step = step;
+    grow.forEach((g) => { const t = g.parentElement.getBoundingClientRect(); g.style.setProperty("--g", Math.min(1, Math.max(0, (innerHeight * 1.1 - t.top) / (innerHeight * 0.9))).toFixed(3)); });
+  };
+  const ask = () => { if (!tick) { tick = true; requestAnimationFrame(read); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); read();
 })();

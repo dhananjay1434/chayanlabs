@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEET and JEE rank list for Excel, with tie-breaks</title>
+<meta name="description" content="Free tool for coaching institutes: paste the key and answers, get marks with negative marking, tie-breaks, percentile and an Excel-ready file.">
+<link rel="canonical" href="https://chayanlabs.com/neet-jee-rank-list-excel/">
+<meta property="og:url" content="https://chayanlabs.com/neet-jee-rank-list-excel/">
+<meta property="og:site_name" content="Chayan">
+<meta property="og:title" content="Make a NEET or JEE rank list from your answer key">
+<meta property="og:description" content="Free tool for coaching institutes: paste the key and answers, get marks with negative marking, tie-breaks, percentile and an Excel-ready file.">
+<meta property="og:image" content="https://chayanlabs.com/img/og.png?v=2026122401">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b16">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css?v=2026120805">
+<link rel="stylesheet" href="/brand.css?v=2026122401">
+<link rel="stylesheet" href="/pages.css?v=2026122401">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://chayanlabs.com/neet-jee-rank-list-excel/#article",
+   "headline": "Make a NEET or JEE rank list from your answer key",
+   "description": "Free tool for coaching institutes: paste the key and answers, get marks with negative marking, tie-breaks, percentile and an Excel-ready file.",
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "inLanguage": "en-IN",
+   "image": "https://chayanlabs.com/img/og.png",
+   "author": {
+    "@type": "Organization",
+    "name": "Chayan Labs",
+    "url": "https://chayanlabs.com/"
+   },
+   "publisher": {
+    "@id": "https://chayanlabs.com/#org",
+    "@type": "Organization",
+    "name": "Chayan Labs"
+   },
+   "mainEntityOfPage": "https://chayanlabs.com/neet-jee-rank-list-excel/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Chayan",
+     "item": "https://chayanlabs.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rank list tool",
+     "item": "https://chayanlabs.com/neet-jee-rank-list-excel/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Make a NEET or JEE rank list from your answer key",
+   "url": "https://chayanlabs.com/neet-jee-rank-list-excel/",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any, in a web browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" aria-label="Chayan home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/><rect x="34.7" width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/><rect x="69.4" width="30.6" height="30.6" rx="3.6" fill="#f2a516"/><rect y="34.7" width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/><rect y="69.4" width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/><rect x="34.7" y="69.4" width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/><rect x="69.4" y="69.4" width="30.6" height="30.6" rx="3.6" fill="#f5f3ee"/></svg>
+      chayan
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="/#caught">How copying is caught</a>
+      <a href="/#price">Price</a>
+      <a class="btn btn--sm btn--ghost" href="/#start">Run a free test</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="guide">
+<article class="wrap guide__in">
+  <nav class="guide__crumbs" aria-label="Breadcrumb"><a href="/">Chayan</a> › Rank list tool</nav>
+  <h1>Make a NEET or JEE rank list from your answer key</h1>
+
+  <div class="guide__answer"><p><b>What it does:</b> marks the whole batch with negative marking, breaks ties by subject the way NEET does, adds a percentile, and gives you a file that opens in Excel. Nothing you paste leaves your computer: the work happens inside this page.</p></div>
+  <form class="tool" data-tool="rank">
+    <label for="t-key"><span>Answer key</span><small>A to D or 1 to 4, in order. Use * for a dropped question.</small><textarea id="t-key" spellcheck="false" autocomplete="off" placeholder="BDACBADC..."></textarea></label>
+    <label for="t-rows"><span>Students and their answers</span><small>One student on each line: name, roll number if you have it, then the answers. Copy straight from Excel, or write the answers as one word. Use - for a blank.</small><textarea id="t-rows" spellcheck="false" autocomplete="off" placeholder="Asha Verma, 1001, BDAC-ADC...&#10;Ravi Kumar, 1002, BCACBADC..."></textarea></label>
+    <div class="tool__two"><label for="t-right">Marks for a right answer<input id="t-right" type="number" min="0" step="any" value="4" inputmode="decimal"></label><label for="t-wrong">Marks cut for a wrong one<input id="t-wrong" type="number" min="0" step="any" value="1" inputmode="decimal"></label></div>
+    <label for="t-secs"><span>Subjects, in tie-break order</span><small>Write the subject that breaks ties first. Change the question numbers to match your paper, or leave this empty.</small><input id="t-secs" value="" placeholder="Biology 91-180, Chemistry 46-90, Physics 1-45" autocomplete="off"></label>
+    <div class="tool__go"><button class="btn btn--haldi" type="submit">Make the rank list</button><button class="btn btn--line-ink" type="button" data-sample>Try it with sample data</button></div>
+    <p class="tool__say" data-say role="status" aria-live="polite"></p><div class="tool__out" data-out></div><noscript><p>This tool needs JavaScript.</p></noscript>
+  </form>
+
+  <h2 id="ties">How ties are broken</h2>
+  <p>The NEET (UG) 2026 bulletin compares students with equal marks in this order:</p>
+  <ol><li>Higher marks in Biology</li><li>Higher marks in Chemistry</li><li>Higher marks in Physics</li><li>Fewer wrong answers for each right answer, across the whole paper</li><li>The same proportion in Biology, then Chemistry, then Physics</li><li>A random draw guided by an independent committee</li></ol>
+  <p>This tool uses the first four steps, for whichever subjects you type and in the order you type them. Students who are still level share a rank, and the next rank is skipped. NTA can change the order each year, so check the current bulletin before a test that copies the real exam.</p>
+
+  <h2 id="negative">Negative marking in one line</h2>
+  <p>Marks = 4 × right answers − 1 × wrong answers. A blank costs nothing. A student with 120 right, 40 wrong and 20 blank out of 180 scores 480 − 40 = <b>440</b>.</p>
+  <p>If you are setting a JEE Main style paper, check the numerical questions too: the 2027 bulletin gives −1 for a wrong numerical answer as well. This tool marks options A to D only, so it can’t mark numerical answers.</p>
+
+  <h2 id="percentile">What the percentile means</h2>
+  <p>It is the share of your own batch that scored the same as this student or less, times 100. That is the formula NTA uses inside one exam session. In a batch of 60, a percentile of 95 means 57 students scored the same or less. It is not a prediction of an NTA percentile, because your batch is not the country.</p>
+
+  <h2 id="dropped">Dropped questions and wrong keys</h2>
+  <p>Put * in the key for a dropped question and every student gets full marks for it. If you find a wrong key after the list is made, correct it here and press the button again. Tell students what changed: a silent change to marks causes more trouble than the mistake did.</p>
+
+  <h2 id="public">Before you pin it to the notice board</h2>
+  <p>The Centre’s 2024 coaching guidelines say a coaching centre “shall not make public the result of assessment test conducted by it”. Use the list to decide scholarships and who needs help, and tell each family their own result. <a href="/coaching-test-rules/">Read the rules on tests</a>.</p>
+  <p>And check the names at the top first. <a href="/check-copying-mcq-test/">Compare the same answers for copying</a>; you can paste the same key and list there.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="guide__src"><li><a href="https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/20260208939209382.pdf" rel="noopener">NEET (UG) 2026 information bulletin</a>, tie-breaking, PDF page 45</li><li><a href="https://www.osssc.gov.in/Public/OSSSC/NTA_Guideline.pdf" rel="noopener">NTA’s percentile procedure</a>, page 2</li><li><a href="https://docs.aglasem.com/view/838c04bc-f133-4585-8bb3-f581757bf44f" rel="noopener">JEE Main 2027 information bulletin</a>, copy hosted by AglaSem; confirm on NTA’s own site</li></ul>
+
+  <h2 id="faq">Questions</h2>
+  <div class="faq__list"><details><summary>Is my students’ data uploaded anywhere?</summary><p>No. The page does the marking inside your browser. Close the tab and it is gone, so download the file first.</p></details><details><summary>Can I paste straight from Excel?</summary><p>Yes. Copy the rows with the name first and one answer in each cell, and paste. A roll number in the second column is fine.</p></details><details><summary>How many students can it handle?</summary><p>A few thousand on an ordinary computer. For the copying check, which compares every pair, keep it to about a thousand at a time.</p></details><details><summary>Can it read my OMR sheets?</summary><p>No, it needs the answers as text. <a href="/omr-sheet/">Chayan can read the sheets</a> and make this list for you.</p></details></div>
+  <aside class="guide__cta"><h2>Skip the pasting next time.</h2><p>On Chayan the ranked list is ready the minute the test closes, with the copying flags beside it. The first test is free.</p><p><a class="btn btn--haldi" href="/#start">Run your first test free</a> <a class="guide__more" href="/#caught">See how copying is caught</a></p></aside>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="brand brand--foot">chayan <span>by Chayan Labs</span></p>
+    <nav aria-label="More"><a href="/">Home</a><a href="/online-scholarship-test/">Scholarship test guide</a><a href="/neet-jee-rank-list-excel/">Rank list tool</a><a href="/check-copying-mcq-test/">Copying check</a><a href="/coaching-test-rules/">Test rules</a><a href="/omr-sheet/">Free OMR sheet</a><a href="/google-forms-online-test/">Google Forms</a><a href="/privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+<script src="/tools.js?v=2026122401" defer></script>
+</body>
+</html>
