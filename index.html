@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="brand.css?v=2026122508">
-<link rel="stylesheet" href="home.css?v=2026122508">
+<link rel="stylesheet" href="home.css?v=2026122601">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">
 {
@@ -179,9 +179,9 @@
 
 <!-- 1. The question, the proof, one action -->
 <section class="hero" aria-labelledby="hero-h">
+  <div class="hall" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="img/desk/hall-m1.webp"><img src="img/desk/hall-1.webp" width="1600" height="900" alt="" fetchpriority="high"></picture><video data-hall muted playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap hero__in">
     <h1 id="hero-h">Is your scholarship topper real?</h1>
-    <figure class="hero__cam"><div><img src="img/hero-camera.webp" width="480" height="640" alt="A photo from the exam app’s camera: the student is holding a second phone, boxed in red. Face blurred." fetchpriority="high"></div><figcaption><b>Rank 1. 281 out of 300.</b><span>Phone seen in camera, question 3</span></figcaption></figure>
     <div class="hero__copy">
       <p class="lead">Chayan runs your JEE or NEET scholarship test online. If a second phone appears, you see the photo before you give the scholarship. You decide what happens next.</p>
       <div class="cta" id="hero-cta"><a class="btn btn--light js-send" href="#start"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.080.81.82-3-.2-.31A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.28.18-.53.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.740 2.740 0 0 0-.86 2.040c0 1.200.88 2.360 1 2.530.12.16 1.730 2.640 4.190 3.700 1.560.67 2.170.73 2.950.62.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Run your first test free</a><button class="link" type="button" data-film hidden>Watch the film</button><a class="link" href="#caught" data-nofilm>See how it’s caught</a><p class="calm">Opens WhatsApp. A person sets it up with you. No card, no contract.</p></div>
@@ -190,27 +190,22 @@
   </div>
 </section>
 
-<!-- 2. The list itself. Scroll moves it; without motion it reads as three short paragraphs beside a list -->
+<!-- 2. The list on the desk. Scroll plays it; without motion it is one still picture and four short paragraphs -->
 <section class="story" id="caught" data-pin aria-label="How a caught phone changes the list">
-  <div class="story__stage wrap">
+  <div class="story__stage">
+    <picture class="desk"><source media="(max-aspect-ratio: 1/1)" srcset="img/desk/m026.webp" width="720" height="1280"><img src="img/desk/d039.webp" width="1600" height="900" loading="lazy" alt="A printed scholarship result on a desk. Rohan Bhatia is rank 1 with a 100% fee waiver. Beside it lies a photo from the exam camera: the student holds a second phone, boxed in red, face blurred."></picture>
+    <canvas class="desk" data-desk aria-hidden="true"></canvas>
+    <div class="wrap story__words">
     <div class="story__copy">
       <div class="say" data-say="0"><h2>This is the list you’re about to sign.</h2><p>Five scholarships. Your institute’s name on every one of them.</p></div>
       <div class="say" data-say="1"><h2>Rank 1 had a second phone.</h2><p>His front camera caught it at question 3. The photo is saved beside his exam screen from the same second.</p></div>
       <div class="say" data-say="2"><h2>You look. You hold his result.</h2><p>Chayan never changes a mark or a rank by itself. A person at your institute opens the photo and decides.</p></div>
       <div class="say" data-say="3"><h2>Ananya was your real topper.</h2><p>She came second to a phone. Now the full scholarship goes to the student who earned it.</p></div>
     </div>
-    <div class="list" role="img" aria-label="A rank list of five students. After Rohan Bhatia’s result is held for review, Ananya Iyer moves up to rank 1 and the full scholarship.">
-      <div class="list__head"><span>Rank</span><span>Student</span><span>Marks</span><span>Fee waived</span></div>
-      <div class="list__body">
-        <ol class="slots"><li><i>1</i><em>100%</em></li><li><i>2</i><em>75%</em></li><li><i>3</i><em>75%</em></li><li><i>4</i><em>50%</em></li><li><i>5</i><em>50%</em></li></ol>
-        <ol class="names"><li style="--n:0"><span>Rohan Bhatia</span><em>281</em></li><li style="--n:1"><span>Ananya Iyer</span><em>274</em></li><li style="--n:2"><span>Aarav Mehta</span><em>268</em></li><li style="--n:3"><span>Diya Kulkarni</span><em>263</em></li><li style="--n:4"><span>Ishaan Verma</span><em>259</em></li><li style="--n:5"><span>Kavya Reddy</span><em>255</em></li></ol>
-      </div>
     </div>
-    <figure class="story__proof"><img class="scr" src="img/hero-exam.webp" width="474" height="1024" alt="" loading="lazy"><img class="ph" src="img/hero-camera.webp" width="480" height="640" alt="" loading="lazy"></figure>
-    <p class="held"><span>Held for your review</span><b>Rohan Bhatia, 281</b><span>Photo saved, question 3</span></p>
-    <p class="story__note">Real photo and exam screen, face blurred. The list, names and marks are an illustration.</p>
   </div>
 </section>
+<div class="foot-note"><p class="wrap story__note">The camera photo above is real, face blurred. The list, names and marks are made up.</p></div>
 
 <section class="after"><div class="wrap after__in"><h2>Find out who your real topper is.</h2><div><a class="btn js-send cta-row" href="#start"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.080.81.82-3-.2-.31A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.28.18-.53.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.740 2.740 0 0 0-.86 2.040c0 1.200.88 2.360 1 2.530.12.16 1.730 2.640 4.190 3.700 1.560.67 2.170.73 2.950.62.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Run your first test free</a><p class="calm">Opens WhatsApp. No card, no contract.</p></div></div></section>
 
@@ -405,6 +400,6 @@
 </footer>
 <div class="mbar" id="mbar"><a class="btn js-send" href="#start"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.080.81.82-3-.2-.31A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.690-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.28.18-.53.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.740 2.740 0 0 0-.86 2.040c0 1.200.88 2.360 1 2.530.12.16 1.730 2.640 4.190 3.700 1.560.67 2.170.73 2.950.62.47-.07 1.460-.6 1.660-1.170.21-.58.21-1.070.15-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Get a free test</a><a class="mbar__call" data-phone-bar hidden aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg></a></div>
 <script src="site.js?v=2026120806" defer></script>
-<script src="home.js?v=2026122508" defer></script>
+<script src="home.js?v=2026122601" defer></script>
 </body>
 </html>
