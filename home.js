@@ -8,7 +8,7 @@
   if (FILM && dlg && btn && dlg.showModal) {
     btn.hidden = false; $("[data-nofilm]").hidden = true;
     const v = $("video", dlg);
-    btn.addEventListener("click", () => { if (!v.src) v.src = FILM; dlg.showModal(); v.play().catch(() => {}); });
+    btn.addEventListener("click", () => { $$(".papa__frame video").forEach((x) => x.pause()); if (!v.src) v.src = FILM; dlg.showModal(); v.play().catch(() => {}); });
     dlg.addEventListener("close", () => v.pause());
     dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".film__x")) dlg.close(); });
   }
@@ -62,6 +62,18 @@
   /* Scroll drives three things: the desk scene, which words are showing, and how close the product screens are */
   const pin = $("[data-pin]"), stage = $(".story__stage"), cv = $("[data-desk]"), ctx = cv.getContext("2d"), grow = $$("[data-grow]"), up = matchMedia("(max-aspect-ratio: 1/1)");
   let tick = false, set = null, want = 0, at = 0, run = false, started = false;
+  /* Dono Papa plays in place, with sound, and only downloads when asked for */
+  const pf = $(".papa__frame"), pb = $("[data-papa]");
+  if (pf && pb) {
+    const v = $("video", pf), play = () => {
+      if (!v.src) { v.src = "motion/dono-papa.mp4"; $("img", pf).hidden = true; v.hidden = false; }
+      if (pf.getBoundingClientRect().bottom > innerHeight || pf.getBoundingClientRect().top < 0) pf.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      v.play().catch(() => {});
+    };
+    pb.hidden = false; pb.addEventListener("click", play);
+    pf.addEventListener("click", () => { if (!v.src) play(); });
+  }
+
   /* scroll position to seconds of film: the photo lands, he is held, the others move up */
   const T = [[0, 0], [.16, 1.35], [.34, 3.1], [.46, 3.85], [.62, 5.15], [.72, 5.2], [.9, 7.2], [1, 9.4]];
   const film = (p) => { for (let i = 1; i < T.length; i++) if (p <= T[i][0]) { const [a, x] = T[i - 1], [b, y] = T[i]; return (x + (y - x) * (p - a) / (b - a)) / 9.46; } return 1; };

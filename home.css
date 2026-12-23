@@ -157,3 +157,11 @@ summary { list-style: none; cursor: pointer; display: flex; justify-content: spa
 @keyframes settle { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 .start .calm a { color: #fff; }
+
+/* Dono Papa: the wall goes dark so the lit windows carry the section */
+.papa { background: #070a18; color: #f5f3ee; padding-block: var(--gap); }
+.papa__in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px clamp(32px, 6vw, 96px); align-items: center; }
+.papa .lead { color: #b8bcd4; max-width: 34ch; margin-top: 20px; } .papa .btn { margin-top: 32px; } .papa .calm { color: #9da2bf; margin-top: 14px; }
+.papa__frame { justify-self: center; width: min(100%, 380px); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #04060f; cursor: pointer; }
+.papa__frame img, .papa__frame video { width: 100%; height: 100%; object-fit: cover; display: block; } .papa__frame [hidden] { display: none; }
+@media (max-width: 860px) { .papa__in { grid-template-columns: 1fr; } .papa__frame { width: min(100%, 340px); } }
