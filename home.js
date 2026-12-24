@@ -66,7 +66,7 @@
   const pf = $(".papa__frame"), pb = $("[data-papa]");
   if (pf && pb) {
     const v = $("video", pf), play = () => {
-      if (!v.src) { v.src = "motion/dono-papa.mp4"; $("img", pf).hidden = true; v.hidden = false; }
+      if (!v.src) { v.src = "motion/dono-papa.mp4?v=2"; $("img", pf).hidden = true; v.hidden = false; }
       if (pf.getBoundingClientRect().bottom > innerHeight || pf.getBoundingClientRect().top < 0) pf.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       v.play().catch(() => {});
     };
