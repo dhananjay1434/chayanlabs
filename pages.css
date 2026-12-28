@@ -15,3 +15,4 @@
 .tool__two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .tool__go { display: flex; flex-wrap: wrap; gap: 10px; } .tool__say { color: var(--slate); } .tool__say:empty { display: none; }
 .tool__out { display: grid; gap: 16px; justify-items: start; } .tool__out:empty { display: none; } .tool__out .tool__table { width: 100%; max-height: 560px; overflow: auto; } .tool__out td { font-variant-numeric: tabular-nums; } .tool__out thead th { position: sticky; top: 0; }
 @media (max-width: 620px) { .guide__cta .btn { width: 100%; } .guide__more { display: inline-block; margin: 14px 0 0; } .tool__out .tool__table { max-height: none; } .tool__out td { display: flex; justify-content: space-between; gap: 16px; } .tool__out td::before { font: 400 15px/1.4 var(--font); text-transform: none; letter-spacing: 0; } }
+.guide__in p + :is(ul, ol, .guide__table), .guide__in :is(ul, ol, .guide__table) + p { margin-top: 16px; }
